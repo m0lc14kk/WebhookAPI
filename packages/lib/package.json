@@ -5,7 +5,7 @@
     "private": false,
     "type": "module",
     "author": {
-        "name": "oliverperzyk (Oliwier Perzyński)",
+        "name": "oliverperzyk (Oliwier Perzy\u0144ski)",
         "email": "olek@oliverperzyk.com",
         "url": "https://oliverperzyk.com"
     },
@@ -26,36 +26,30 @@
         "registry": "https://registry.npmjs.org/"
     },
     "scripts": {
-        "format": "bunx prettier --write .",
-        "format:check": "bunx prettier --check .",
-        "lint": "bunx eslint .",
-        "lint:fix": "bunx eslint --fix .",
+        "format": "oxfmt --write .",
+        "format:check": "oxfmt --check .",
+        "lint": "oxlint --no-error-on-unmatched-pattern .",
+        "lint:fix": "oxlint --fix --no-error-on-unmatched-pattern .",
         "test": "bun test",
         "test:init": "bun ./tests/TestEnvironment.ts",
         "build": "bun ./scripts/BuildLibraryScript.ts"
     },
     "lint-staged": {
-        "**/*.{ts,json,jsonc,json5,md}": [
-            "bunx prettier --write",
-            "bunx eslint --fix"
+        "**/*.{ts,tsx}": [
+            "oxlint --fix",
+            "oxfmt --write"
         ],
-        "**/*.{yml,yaml}": [
-            "bunx prettier --write"
+        "**/*.{js,json,jsonc,json5,md,yml,yaml,css,toml}": [
+            "oxfmt --write --no-error-on-unmatched-pattern"
         ]
     },
     "devDependencies": {
-        "@eslint/js": "^10.0.1",
-        "@eslint/json": "^2.1.0",
-        "@eslint/markdown": "^8.0.3",
         "@types/bun": "^1.4.0",
         "@types/node": "^26.4.0",
-        "eslint": "^10.9.1",
-        "globals": "^17.12.0",
-        "jiti": "^2.7.0",
         "lint-staged": "^17.4.1",
-        "prettier": "^3.9.6",
-        "typescript": "^6.0.0",
-        "typescript-eslint": "^8.69.0"
+        "oxfmt": "^0.83.0",
+        "oxlint": "^1.98.0",
+        "typescript": "^6.0.0"
     },
     "dependencies": {
         "@minecraft/server": "^2.9.0",
