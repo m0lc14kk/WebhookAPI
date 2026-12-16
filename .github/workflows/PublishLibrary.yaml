@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
 # Workflow to publish the library to the NPM registry.
 ---
 name: Publish library.

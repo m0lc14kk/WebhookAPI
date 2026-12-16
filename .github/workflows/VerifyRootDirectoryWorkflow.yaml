@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
 # Workflow to verify the root directory of the repository.
 ---
 name: Verify root directory.

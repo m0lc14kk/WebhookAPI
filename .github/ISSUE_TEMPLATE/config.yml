@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-issue-config.json
 # Configuration for GitHub issues.
 ---
 blank_issues_enabled: false
