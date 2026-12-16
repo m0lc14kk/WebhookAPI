@@ -1,46 +1,31 @@
 # yaml-language-server: $schema=https://www.schemastore.org/github-issue-forms.json
-# Template for reporting bugs.
+# Collects bug reports and details that help reproduce them.
 ---
 name: Bug Report
-description: Report unexpected or incorrect behavior in Bedrock Discord library.
+description: Report a problem with the library, documentation website, or World API.
 title: "fix: "
 labels: ["bug"]
 body:
     - type: markdown
       attributes:
           value: |
-              ## Instructions
-              - Make sure that you are using a supported version of Bedrock Discord.
-              - Search existing bug reports to see if the problem has already been reported. If it has, add any useful details to the existing issue instead of opening a duplicate.
+              Search existing issues before submitting. If someone already reported the problem, add your findings there.
     - type: dropdown
-      id: section
+      id: affected-area
       attributes:
-          label: Section
-          description: Which part of the project is affected by this bug?
+          label: Affected area
           options:
-              - API microservice for Worlds
-              - Documentation website
               - Library
-              - Other
+              - Documentation website
+              - World API
+              - Other or unsure
       validations:
           required: true
     - type: textarea
-      id: description
+      id: bug-description
       attributes:
-          label: Bug description
-          description: Clearly describe the problem and include any relevant context.
-          placeholder: Describe what went wrong and when the problem occurs.
-      validations:
-          required: true
-    - type: textarea
-      id: reproduction-steps
-      attributes:
-          label: Reproduction steps
-          description: Provide the steps needed to reproduce the bug.
-          placeholder: |
-              1. Go to ...
-              2. Perform ...
-              3. Observe ...
+          label: What happened?
+          description: Describe what went wrong and name the affected method, page, or endpoint if you know it.
       validations:
           required: true
     - type: textarea
@@ -48,14 +33,34 @@ body:
       attributes:
           label: Expected behavior
           description: Describe what you expected to happen.
-          placeholder: Explain the result you expected.
       validations:
           required: true
     - type: textarea
-      id: actual-behavior
+      id: reproduction-steps
       attributes:
-          label: Actual behavior
-          description: Describe what happened instead.
-          placeholder: Explain the result you observed, including errors or screenshots where helpful.
+          label: Reproduction steps
+          description: Share a minimal example or list the steps. If the problem is intermittent, describe when it occurs.
+          placeholder: |
+              1. Start with …
+              2. Run or open …
+              3. Observe …
       validations:
           required: true
+    - type: input
+      id: affected-version
+      attributes:
+          label: Affected version
+          description: For library or World API issues, share the release, commit, or Docker image tag if known.
+    - type: textarea
+      id: environment
+      attributes:
+          label: Environment
+          description: |
+              Include what applies to your report. For library issues, share your Minecraft Bedrock and Script API versions,
+              whether you run Bedrock Dedicated Server, and whether you use server-net or the script debugger bridge.
+              For World API issues, share how you run the service. For website issues, share the page URL and browser.
+    - type: textarea
+      id: diagnostic-details
+      attributes:
+          label: Logs or screenshots
+          description: Share relevant errors, logs, or screenshots. Remove bot tokens, webhook URLs, and other secrets first.

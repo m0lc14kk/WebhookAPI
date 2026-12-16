@@ -1,34 +1,53 @@
 # yaml-language-server: $schema=https://www.schemastore.org/github-issue-forms.json
-# Template for requesting new features.
+# Collects feature proposals and the problems they would solve.
 ---
 name: Feature Request
-description: Suggest an improvement or new feature for the Bedrock Discord library.
+description: Suggest an improvement to the library, documentation website, or World API.
 title: "feat: "
 labels: ["enhancement"]
 body:
     - type: markdown
       attributes:
           value: |
-              ## Instructions
-              - Make sure that the feature you are requesting is not already implemented.
-              - Check on other feature requests to see if your request is already being considered, requested. If it's, then promote the primary issue.
+              Check the [documentation](https://bedrock-discord.oliverperzyk.com) and existing issues before opening a request.
+              If a request already covers your idea, add your use case there.
     - type: dropdown
-      id: section
+      id: affected-area
       attributes:
-          label: Section
-          description: Which part of the project would this feature affect?
+          label: Affected area
           options:
-              - Documentation website
-              - API microservice for Worlds
               - Library
-              - Other
+              - Documentation website
+              - World API
+              - Other or unsure
       validations:
           required: true
     - type: textarea
-      id: description
+      id: problem
       attributes:
-          label: Feature description
-          description: Explain the feature, the problem it would solve, and why it would be useful.
-          placeholder: Describe your proposed feature and include examples or use cases where helpful.
+          label: What problem would this solve?
+          description: Explain what you are trying to do and where you get stuck today.
       validations:
           required: true
+    - type: textarea
+      id: proposed-change
+      attributes:
+          label: Proposed change
+          description: Describe how the feature should work. Name the Discord API resource, documentation page, or World API endpoint if relevant.
+      validations:
+          required: true
+    - type: textarea
+      id: use-case
+      attributes:
+          label: Example use case
+          description: Walk through how you would use the feature. A short add-on example, request, or user flow can help.
+    - type: textarea
+      id: alternatives
+      attributes:
+          label: Alternatives considered
+          description: Share any workarounds you tried or other approaches you considered.
+    - type: textarea
+      id: related-material
+      attributes:
+          label: Related links or screenshots
+          description: Link to related issues, Discord API documentation, or examples that illustrate the request.
