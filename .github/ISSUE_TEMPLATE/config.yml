@@ -3,6 +3,9 @@
 ---
 blank_issues_enabled: false
 contact_links:
+    - name: Ensure it's not described anywhere.
+      about: Check on the website if the bug (expected behavior) or any feature does not exist already.
+      url: https://bedrock-discord.oliverperzyk.com
     - name: Join my Discord server.
       about: Join my Discord server to discuss the Bedrock Discord library and get help.
       url: https://community.oliverperzyk.com
