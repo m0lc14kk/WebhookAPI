@@ -11,6 +11,17 @@ body:
           value: |
               Check the [documentation](https://bedrock-discord.oliverperzyk.com) and existing issues before opening a request.
               If a request already covers your idea, add your use case there.
+    - type: checkboxes
+      id: policy-review
+      attributes:
+          label: Policy Review
+          options:
+              - label: I have read and agree to the Terms of Service.
+                required: true
+              - label: I have read and agree to follow the Code of Conduct.
+                required: true
+              - label: I have reviewed and followed any contributing guidelines provided by this repository.
+                required: true
     - type: dropdown
       id: affected-area
       attributes:
