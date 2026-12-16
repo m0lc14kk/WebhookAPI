@@ -34,9 +34,9 @@ jobs:
               run: bun install --frozen-lockfile
             - name: Initialize testing environment.
               run: bun run test:init
-            - name: Check formatting of all files using Prettier.
+            - name: Check formatting of all files using Oxfmt.
               run: bun run format:check
-            - name: Check linting of all files using ESLint.
+            - name: Check linting of all files using Oxlint.
               run: bun run lint
             - name: Check linting of Dockerfile using Hadolint.
               uses: hadolint/hadolint-action@v3.3.0
