@@ -4,7 +4,7 @@ import { exit } from "process"
  * @summary Health check script for the Docker container.
  * @description A script that checks the health of the documentation application's Docker container.
  */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+// oxlint-disable-next-line no-unused-vars
 class HealthCheckDockerScript {
     /**
      * @summary Private constructor.
