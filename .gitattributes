@@ -1,9 +1,8 @@
 # Text files use LF line endings in the repository and on checkout.
 * text=auto eol=lf
 
-# Shell scripts & Git hooks are text files.
+# Shell scripts are text files.
 *.sh text
-/.husky/* text
 
 # Font files are binary.
 *.ttf binary -eol

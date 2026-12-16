@@ -26,7 +26,7 @@
         "format:check": "oxfmt --check --disable-nested-config .",
         "lint": "oxlint --no-error-on-unmatched-pattern --ignore-pattern '/apps/' --ignore-pattern '/packages/' .",
         "lint:fix": "oxlint --fix --no-error-on-unmatched-pattern --ignore-pattern '/apps/' --ignore-pattern '/packages/' .",
-        "prepare": "bunx husky"
+        "prepare": "if [ \"$(git config --local --get core.hooksPath)\" = .husky/_ ]; then git config --local --unset core.hooksPath || exit 1; fi; lefthook install"
     },
     "lint-staged": {
         "**/*.{ts,tsx}": [
@@ -38,9 +38,17 @@
         ]
     },
     "devDependencies": {
-        "husky": "^9.1.7",
+        "@commitlint/cli": "^21.3.0",
+        "@commitlint/config-conventional": "^21.3.0",
+        "lefthook": "^2.3.3",
+        "lint-staged": "^17.4.1",
         "oxfmt": "^0.83.0",
         "oxlint": "^1.98.0",
         "typescript": "^7.0.2"
+    },
+    "commitlint": {
+        "extends": [
+            "@commitlint/config-conventional"
+        ]
     }
 }

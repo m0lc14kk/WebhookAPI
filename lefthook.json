@@ -1,0 +1,63 @@
+{
+    "$schema": "https://lefthook.dev/schema.json",
+    "lefthook": "./node_modules/.bin/lefthook",
+    "glob_matcher": "doublestar",
+    "pre-commit": {
+        "jobs": [
+            {
+                "name": "lint-staged",
+                "run": "bunx lint-staged"
+            }
+        ]
+    },
+    "commit-msg": {
+        "jobs": [
+            {
+                "name": "commitlint",
+                "run": "bunx --bun commitlint --edit \"{1}\""
+            }
+        ]
+    },
+    "pre-push": {
+        "jobs": [
+            {
+                "name": "root:format:check",
+                "run": "bun run format:check"
+            },
+            {
+                "name": "root:lint",
+                "run": "bun run lint"
+            },
+            {
+                "name": "api:format:check",
+                "root": "apps/api/",
+                "run": "bun run format:check"
+            },
+            {
+                "name": "api:lint",
+                "root": "apps/api/",
+                "run": "bun run lint"
+            },
+            {
+                "name": "docs:format:check",
+                "root": "apps/docs/",
+                "run": "bun run format:check"
+            },
+            {
+                "name": "docs:lint",
+                "root": "apps/docs/",
+                "run": "bun run lint"
+            },
+            {
+                "name": "lib:format:check",
+                "root": "packages/lib/",
+                "run": "bun run format:check"
+            },
+            {
+                "name": "lib:lint",
+                "root": "packages/lib/",
+                "run": "bun run lint"
+            }
+        ]
+    }
+}
