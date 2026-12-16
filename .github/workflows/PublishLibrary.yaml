@@ -33,3 +33,37 @@ jobs:
               run: bun publish --access public
               env:
                   NPM_CONFIG_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+    publish-release-notes:
+        name: Publish GitHub release notes.
+        needs: publish-library
+        if: github.ref_type == 'tag'
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        defaults:
+            run:
+                working-directory: .
+        steps:
+            - name: Checkout repository and release history.
+              uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+                  persist-credentials: false
+            - name: Publish release with grouped notes.
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  tag="$GITHUB_REF_NAME"
+                  if gh release view "$tag" >/dev/null 2>&1; then
+                      printf 'A release already exists for %s.\n' "$tag"
+                      exit 0
+                  fi
+
+                  notes="$RUNNER_TEMP/release-notes.md"
+                  bash .github/scripts/GenerateReleaseNotes.sh "$tag" > "$notes"
+                  args=(--verify-tag --title "$tag" --notes-file "$notes")
+                  if [[ "${tag%%+*}" == *-* ]]; then
+                      args+=(--prerelease)
+                  fi
+                  gh release create "$tag" "${args[@]}"
