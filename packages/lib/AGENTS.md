@@ -11,14 +11,27 @@ When implementing or changing Discord-related behavior, treat these as authorita
 
 Prefer aligning models and client behavior with those sources over inventing parallel conventions.
 
-## Type placement
+## Source layout
 
-Do **not** declare `enum`, `interface`, or `type` aliases outside `src/models`.
+| Directory            | What belongs there                                                                                                              |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `src/sdk/client/`    | Shared SDK client behavior, such as authentication, REST requests, and client-owned caches in `DiscordRestClient`.              |
+| `src/sdk/<feature>/` | Resource classes and managers grouped by Discord feature, such as emojis, stickers, and webhooks.                               |
+| `src/sdk/builders/`  | Classes that construct Discord payloads. Group message and component builders by payload family, following the existing layout. |
+| `src/sdk/data/`      | Discord-specific value utilities, such as snowflake and image data handling.                                                    |
+| `src/sdk/globals/`   | SDK-wide definitions such as the shared `Routes` class.                                                                         |
+| `src/internal/`      | Transport implementations and private feature helpers, such as HTTP bridging and emoji validation.                              |
+| `src/data/`          | General-purpose data utilities, such as `CacheManager`.                                                                         |
+| `src/models/`        | Interfaces, type aliases, and enums, organized by their owning layer and feature.                                               |
 
-- Put shared Discord/resource shapes and related type-only definitions under `src/models`.
-- Create that directory when adding types if it does not exist yet.
-- Implementation files elsewhere must import from `src/models`; they must not grow local public type definitions.
-- Each interface, enumeration & type should be in a separate file.
+Keep related classes in their feature directory. Follow the local layout for managers and base classes. For example, emoji managers live in `src/sdk/emojis/managers/`, and sticker managers sit alongside sticker resources in `src/sdk/stickers/`. Export intended package APIs through `src/index.ts`, using existing feature barrels where applicable.
+
+## Model placement
+
+- Declare interfaces, type aliases, and enums under `src/models/`, one declaration per file. Import them into the implementation that uses them.
+- Follow the owning layer and feature. Use `src/models/sdk/` for Discord-facing contracts, `src/models/internal/` for transport and private implementation contracts, and `src/models/data/` for general data utilities.
+- Within a feature, use its existing subdivisions. For example, sticker resource shapes and enums live under `src/models/sdk/stickers/base/`, and sticker request options, response envelopes, and upload adapter contracts live under `src/models/sdk/stickers/client/`.
+- Use `interfaces/`, `types/`, and `enums/` for their corresponding declarations. For component models, follow the applicable component family, such as `src/models/sdk/components/buttons/enums/ButtonStyle.ts`.
 
 ## JSDoc documentation
 
