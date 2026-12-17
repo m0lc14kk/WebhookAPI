@@ -39,7 +39,7 @@ jobs:
             - name: Check linting of all files using Oxlint.
               run: bun run lint
             - name: Check linting of Dockerfile using Hadolint.
-              uses: hadolint/hadolint-action@v3.3.0
+              uses: hadolint/hadolint-action@v3.5.0
               with:
                   dockerfile: apps/api/Dockerfile
                   config: apps/shared/.hadolint.yaml
