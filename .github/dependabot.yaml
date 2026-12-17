@@ -1,45 +1,50 @@
-# Configuration for Dependabot to automatically update dependencies in the project.
+# yaml-language-server: $schema=https://www.schemastore.org/dependabot-2.0.json
+# Dependabot options: https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
 ---
 version: 2
+multi-ecosystem-groups:
+    dependencies:
+        schedule:
+            interval: monthly
+            time: "09:00"
+            timezone: Europe/Warsaw
+        open-pull-requests-limit: 10
+        labels:
+            - "deps"
+        commit-message:
+            prefix: "chore(deps):"
 updates:
-    # Update Bun dependencies in the root directory and all packages.
+    - package-ecosystem: github-actions
+      directory: "/"
+      patterns: ["*"]
+      multi-ecosystem-group: dependencies
+      labels:
+          - "deps/actions"
     - package-ecosystem: bun
-      target-branch: development
       directories:
           - /
-          - /apps/api/
-          - /apps/docs/
+          - /apps/api
+          - /apps/docs
           - /packages/lib
-      schedule:
-          interval: monthly
-          timezone: Europe/Warsaw
-      open-pull-requests-limit: 40
+      patterns: ["*"]
+      multi-ecosystem-group: dependencies
       labels:
-          - "deps"
-      commit-message:
-          prefix: "chore(bun):"
-    # Update GitHub Actions workflows in the root directory and all packages.
-    - package-ecosystem: github-actions
-      target-branch: development
-      directory: /
-      schedule:
-          interval: monthly
-          timezone: Europe/Warsaw
-      open-pull-requests-limit: 10
-      labels:
-          - "deps"
-      commit-message:
-          prefix: "chore(workflows):"
-    # Update Docker image in the documentation application.
+          - "deps/bun"
     - package-ecosystem: docker
       directories:
-          - /apps/api/
-          - /apps/docs/
-      schedule:
-          interval: monthly
-          timezone: Europe/Warsaw
-      open-pull-requests-limit: 10
+          - /apps/api
+          - /apps/docs
+      patterns: ["*"]
+      multi-ecosystem-group: dependencies
       labels:
-          - "deps"
-      commit-message:
-          prefix: "chore(docker):"
+          - "deps/docker"
+          - "deps/dockerfile"
+    - package-ecosystem: docker-compose
+      directories:
+          - /apps/api
+          - /apps/docs
+      patterns: ["*"]
+      multi-ecosystem-group: dependencies
+      labels:
+          - "deps/docker"
+          - "deps/docker-compose"

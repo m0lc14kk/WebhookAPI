@@ -15,7 +15,8 @@ LABELS=(
     # Labels related to dependencies.
     "deps" "000000" "General tag for updating dependencies."
     "deps/bun" "ddeedd" "Tag for updating Bun's dependencies."
-    "deps/docker" "ddddee" "Tag for updating Dockerfile images."
+    "deps/docker" "ddddee" "Tag for updating Docker and Docker Compose images."
+    "deps/dockerfile" "ddddee" "Tag for updating Dockerfile images."
     "deps/docker-compose" "ffddff" "Tag for updating Docker Compose images."
     "deps/actions" "ddffdd" "Tag for updating GitHub Actions workflows."
 

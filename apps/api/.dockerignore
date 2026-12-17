@@ -19,11 +19,10 @@
 /**/*.env*
 
 # Files related to development environment.
-/.prettierrc.json
-/.prettierignore
+/.oxfmtrc.json
+/.oxlintrc.json
 /tests/
 /bunfig.toml
-/eslint.config.ts
 /tsconfig.test.json
 
 # Operating system files.

@@ -22,25 +22,22 @@ class DebuggerHttpTransport {
 
     /**
      * @summary Protocol version advertised to the debugger.
-     * @description Written into `bedrock-discordResponse` for handshake/discovery.
+     * @description Written into `bedrock-discord:reqeust` for handshake/discovery.
      */
     private static readonly VERSION: number = 0.6
 
     /**
      * @summary Dynamic-property prefix for queued requests.
-     * @description Replaces Hive Mind's `hivemindRequest` prefix.
      */
-    private static readonly REQUEST_PROPERTY_PREFIX: string = "bedrock-discordRequest"
+    private static readonly REQUEST_PROPERTY_PREFIX: string = "bedrock-discord:request"
 
     /**
      * @summary Dynamic property used for pack discovery.
-     * @description Replaces Hive Mind's `hivemindResponse` property.
      */
-    private static readonly RESPONSE_PROPERTY: string = "bedrock-discordResponse"
+    private static readonly RESPONSE_PROPERTY: string = "bedrock-discord:response"
 
     /**
      * @summary Script-event namespace.
-     * @description Replaces Hive Mind's `hivemind:` script-event prefix.
      */
     private static readonly SCRIPT_EVENT_NAMESPACE: string = "bedrock-discord"
 

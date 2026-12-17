@@ -7,7 +7,7 @@ mock.module("@minecraft/server", () => ({ system: {}, world: {} }))
  * @summary Test environment for the library.
  * @description A class that initializes the test environment for the library.
  */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+// oxlint-disable-next-line no-unused-vars
 class TestEnvironment {
     /**
      * @summary Private constructor.

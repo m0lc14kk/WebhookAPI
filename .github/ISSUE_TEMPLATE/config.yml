@@ -1,10 +1,14 @@
-# Configuration for GitHub issues.
+# yaml-language-server: $schema=https://www.schemastore.org/github-issue-config.json
+# Configures the issue chooser and its support links.
 ---
 blank_issues_enabled: false
 contact_links:
-    - name: Join my Discord server.
-      about: Join my Discord server to discuss the Bedrock Discord library and get help.
+    - name: Bedrock Discord documentation
+      about: Check setup instructions and supported features for the library and World API.
+      url: https://bedrock-discord.oliverperzyk.com
+    - name: Community support on Discord
+      about: Ask setup or usage questions and get help from the community.
       url: https://community.oliverperzyk.com
-    - name: Contact me via mail.
-      about: If you feel that the issue is too sensitive to be discussed in public, you can contact me via mail.
+    - name: Private contact
+      about: Contact the maintainer privately about a sensitive issue.
       url: https://oliverperzyk.com/contact

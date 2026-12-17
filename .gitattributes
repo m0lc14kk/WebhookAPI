@@ -1,0 +1,8 @@
+# Text files use LF line endings in the repository and on checkout.
+* text=auto eol=lf
+
+# Shell scripts are text files.
+*.sh text
+
+# Font files are binary.
+*.ttf binary -eol

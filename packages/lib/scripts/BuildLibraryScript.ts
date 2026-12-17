@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url"
  * @summary Library build script.
  * @description Bundles the library source into `dist/index.js`.
  */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+// oxlint-disable-next-line no-unused-vars
 class BuildLibraryScript {
     /**
      * @summary Private constructor.
