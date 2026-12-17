@@ -4,8 +4,7 @@ import { exit } from "process"
  * @summary Health check script for the Docker container.
  * @description A script that checks the health of the documentation application's Docker container.
  */
-// oxlint-disable-next-line no-unused-vars
-class HealthCheckDockerScript {
+void class HealthCheckDockerScript {
     /**
      * @summary Private constructor.
      * @description Prevents instantiation & inheritance.

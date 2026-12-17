@@ -1,8 +1,9 @@
-# Configuration of the Docker Compose file for documentation app.
+# yaml-language-server: $schema=https://raw.githubusercontent.com/compose-spec/compose-go/master/schema/compose-spec.json
+# Runs the Bedrock Discord documentation website container.
 ---
 services:
     frontend:
-        container_name: oliverperzyk-bedrock-discord-docs
+        container_name: bedrock-discord-docs
         restart: unless-stopped
         init: true
         build:
