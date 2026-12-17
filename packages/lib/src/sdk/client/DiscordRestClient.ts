@@ -17,6 +17,12 @@ import type { IResourceFetchOptions } from "../../models/sdk/client/interfaces/I
  */
 class DiscordRestClient {
     /**
+     * @summary Configured Discord API version.
+     * @description Defaults to v10 and determines the version segment used in request URLs.
+     */
+    private internalVersion: number = 10
+
+    /**
      * @summary Bot credentials.
      * @description Stored on this client and used only to construct authenticated request headers.
      */
@@ -39,6 +45,30 @@ class DiscordRestClient {
      * @description Optional adapter for multipart files unsupported by the Bedrock HTTP string-body API.
      */
     private multipartUploader: StickerMultipartUploader | null = null
+
+    /**
+     * @summary Gets the configured Discord API version.
+     * @description New requests use this version in the Discord REST URL.
+     */
+    public get version(): number {
+        return this.internalVersion
+    }
+
+    /**
+     * @summary Sets the Discord API version.
+     * @description Switching versions invalidates cached resources and pending cache writes.
+     * @param version - Positive integer API version.
+     * @returns This client for chaining.
+     */
+    public setVersion(version: number): this {
+        if (!Number.isSafeInteger(version) || version < 1)
+            throw new RangeError("Discord API version must be a positive integer.")
+        if (this.internalVersion !== version) {
+            this.internalVersion = version
+            this.invalidateCache()
+        }
+        return this
+    }
 
     /**
      * @summary Configures binary sticker uploads.
@@ -73,7 +103,7 @@ class DiscordRestClient {
                 "Configure a multipart upload adapter with DiscordRestClient.setMultipartUploader before creating stickers.",
             )
         try {
-            return await this.multipartUploader({ url, method: "POST", headers, fields, file })
+            return await this.multipartUploader({ url: this.withVersion(url), method: "POST", headers, fields, file })
         } catch (error: unknown) {
             return { success: false, statusCode: 0, headers: [], error }
         }
@@ -205,10 +235,18 @@ class DiscordRestClient {
         const headers = this.getHeaders(reason)
         if (body !== undefined) headers.push({ key: "Content-Type", value: "application/json" })
         try {
-            return await HttpClient[method]<D>(url, headers, { body })
+            return await HttpClient[method]<D>(this.withVersion(url), headers, { body })
         } catch (error: unknown) {
             return { success: false, statusCode: 0, headers: [], error }
         }
+    }
+
+    /**
+     * @summary Applies the configured API version to a Discord REST URL.
+     * @description Preserves the resource path and query string.
+     */
+    private withVersion(url: string): string {
+        return url.replace(/^(https:\/\/discord\.com\/api)\/v\d+(?=[/?#]|$)/, `$1/v${this.version}`)
     }
 }
 
