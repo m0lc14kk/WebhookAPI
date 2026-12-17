@@ -1,6 +1,8 @@
 import type { Express } from "express"
 import express from "express"
 import cors from "cors"
+import { HealthRoutes } from "@/oliverperzyk/api/v1/base/HealthRoutes"
+import { HandleDiscordRoutes } from "@/oliverperzyk/api/v1/HandleDiscordRoutes"
 
 /**
  * @summary Singleton manager for the Express application instance.
@@ -35,9 +37,17 @@ class ApplicationInstanceManager {
                     origin: "*",
                 }),
             )
+
+            void this.initializeRoutes()
         }
 
         return this.internalInstance
+    }
+
+    private static async initializeRoutes(): Promise<void> {
+        if (this.internalInstance === null) return
+        this.internalInstance.use("/health", HealthRoutes.ROUTER)
+        this.internalInstance.use("/api/v1/discord", HandleDiscordRoutes.ROUTER)
     }
 }
 
