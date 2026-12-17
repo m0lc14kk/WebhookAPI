@@ -2,8 +2,7 @@
  * @summary Entrypoint of the application.
  * @description Initializes the application and starts the server.
  */
-// oxlint-disable-next-line no-unused-vars
-class Main {
+void class Main {
     /**
      * @summary Private constructor.
      * @description Prevents instantiation of the class.

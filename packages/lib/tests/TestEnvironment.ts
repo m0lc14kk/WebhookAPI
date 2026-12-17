@@ -1,14 +1,10 @@
 import { mock } from "bun:test"
 
-// Minecraft APIs are host-provided; resource tests intercept HTTP before these are used.
-mock.module("@minecraft/server", () => ({ system: {}, world: {} }))
-
 /**
  * @summary Test environment for the library.
  * @description A class that initializes the test environment for the library.
  */
-// oxlint-disable-next-line no-unused-vars
-class TestEnvironment {
+void class TestEnvironment {
     /**
      * @summary Private constructor.
      * @description Prevents instantiation & inheritance of the class.
@@ -24,7 +20,10 @@ class TestEnvironment {
     }
 
     /**
-     * @summary Initializes the test environment.
+     * @summary Registers the Minecraft module mock.
+     * @description Provides stubs for host APIs while resource tests intercept HTTP.
      */
-    private static async init(): Promise<void> {}
+    private static async init(): Promise<void> {
+        mock.module("@minecraft/server", () => ({ system: {}, world: {} }))
+    }
 }

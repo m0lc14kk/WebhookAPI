@@ -2,8 +2,7 @@
  * @summary Test environment for the library.
  * @description A class that initializes the test environment for the library.
  */
-// oxlint-disable-next-line no-unused-vars
-class TestEnvironment {
+void class TestEnvironment {
     /**
      * @summary Private constructor.
      * @description Prevents instantiation & inheritance of the class.

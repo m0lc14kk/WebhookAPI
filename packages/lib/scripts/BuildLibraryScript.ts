@@ -7,8 +7,7 @@ import { fileURLToPath } from "node:url"
  * @summary Library build script.
  * @description Bundles the library source into `dist/index.js`.
  */
-// oxlint-disable-next-line no-unused-vars
-class BuildLibraryScript {
+void class BuildLibraryScript {
     /**
      * @summary Private constructor.
      * @description Prevents instantiation & inheritance of the class.
