@@ -65,8 +65,8 @@ class EnvironmentVariablesDataManager {
             return undefined as T extends true ? number : number | undefined
         }
 
-        const parsedValue: number = Number.parseInt(value)
-        if (Number.isNaN(parsedValue)) throw EnvironmentVariableError.fromInvalidNumberValue(variableName)
+        if (!/^[0-9]{1,5}$/.test(value)) throw EnvironmentVariableError.fromInvalidPortValue(variableName)
+        const parsedValue = Number(value)
         if (parsedValue < 1 || parsedValue > 65535) throw EnvironmentVariableError.fromInvalidPortValue(variableName)
         return parsedValue
     }
@@ -116,6 +116,23 @@ class EnvironmentVariablesDataManager {
             default:
                 throw EnvironmentVariableError.fromInvalidNodeEnvironmentValue()
         }
+    }
+
+    /**
+     * @summary Reads the optional Redis connection URL.
+     * @description Accepts Redis URLs with or without TLS and keeps credentials out of validation errors.
+     * @returns The parsed URL, or undefined when caching is disabled.
+     * @throws If the configured URL is invalid or uses an unsupported protocol.
+     */
+    public static getCacheUrl(): URL | undefined {
+        const value = this.getString("CACHE_URL", false)?.trim()
+        if (!value) return undefined
+
+        const url = URL.parse(value)
+        if (!url?.hostname || (url.protocol !== "redis:" && url.protocol !== "rediss:")) {
+            throw new Error("CACHE_URL must be a valid redis:// or rediss:// URL.")
+        }
+        return url
     }
 }
 
