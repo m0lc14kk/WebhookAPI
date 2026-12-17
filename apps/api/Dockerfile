@@ -31,6 +31,6 @@ RUN groupadd --gid 1001 app \
     && useradd --uid 1001 --gid app --no-create-home --shell /usr/sbin/nologin app \
     && chown -R app:app /app
 
-USER app
+USER 1001:1001
 EXPOSE ${APP_PORT}
 CMD ["bun", "run", "start"]
