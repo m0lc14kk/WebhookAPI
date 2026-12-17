@@ -1,4 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/compose-spec/compose-go/master/schema/compose-spec.json
+# Runs the optional Dragonfly cache alongside the World API.
 ---
 name: bedrock-discord
 networks:

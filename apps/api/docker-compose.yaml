@@ -1,7 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/compose-spec/compose-go/master/schema/compose-spec.json
+# Runs the Bedrock Discord World API container.
 ---
 services:
     api:
-        container_name: oliverperzyk-bedrock-discord-api
+        container_name: bedrock-discord-api
         restart: unless-stopped
         init: true
         build:
