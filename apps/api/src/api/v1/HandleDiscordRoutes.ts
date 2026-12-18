@@ -1,5 +1,7 @@
 import { json, Router } from "express"
 import type { Request, Response } from "express"
+import { EnvironmentVariables } from "../../globals/EnvironmentVariables"
+import { RateLimitMiddleware } from "../middlewares/rate-limit/RateLimitMiddleware"
 
 /**
  * @summary Routes HTTP requests forwarded by the Minecraft debugger.
@@ -14,9 +16,17 @@ class HandleDiscordRoutes {
 
     /**
      * @summary Express router for debugger requests.
-     * @description Accepts JSON POST requests at its mount point with a 1 MB body limit.
+     * @description Applies the configured rate limit before parsing JSON POST bodies up to 1 MB.
      */
-    public static readonly ROUTER: Router = Router().post("/", json({ limit: "1mb" }), this.forwardRequest)
+    public static readonly ROUTER: Router = Router().post(
+        "/",
+        RateLimitMiddleware.middleware("discord-forward", {
+            maxRequests: EnvironmentVariables.SECURITY_RATE_LIMIT_MAX_REQUESTS,
+            windowMilliseconds: EnvironmentVariables.SECURITY_RATE_LIMIT_WINDOW_MILLISECONDS,
+        }),
+        json({ limit: "1mb" }),
+        this.forwardRequest,
+    )
 
     /**
      * @summary Forwards a debugger request to Discord.
