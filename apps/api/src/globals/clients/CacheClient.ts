@@ -1,4 +1,5 @@
 import { RedisClient } from "bun"
+import type { ICacheCounterResult } from "../../models/globals/clients/cache/ICacheCounterResult"
 import { ClientStatus } from "../../models/globals/clients/general/enums/ClientStatus"
 import { EnvironmentVariables } from "../EnvironmentVariables"
 
@@ -141,7 +142,8 @@ class CacheClient {
     }
 
     /**
-     * @summary Atomically increments a counter without extending its existing expiry.
+     * @summary Atomically increments an expiring counter.
+     * @description Sets the expiry when the key has none and preserves any existing expiry.
      * @param key - Cache key used exclusively as a counter.
      * @param windowMilliseconds - Positive expiry in milliseconds for a counter without one.
      * @returns The count and remaining time, or null if caching is disabled.
@@ -149,7 +151,7 @@ class CacheClient {
     public static async incrementWithExpiry(
         key: string,
         windowMilliseconds: number,
-    ): Promise<{ count: number; remainingMilliseconds: number } | null> {
+    ): Promise<ICacheCounterResult | null> {
         if (!EnvironmentVariables.CACHE_URL) return null
 
         if (!Number.isSafeInteger(windowMilliseconds) || windowMilliseconds <= 0) {
