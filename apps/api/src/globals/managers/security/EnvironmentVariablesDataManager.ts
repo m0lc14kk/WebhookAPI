@@ -50,6 +50,24 @@ class EnvironmentVariablesDataManager {
     }
 
     /**
+     * @summary Reads an optional positive integer setting.
+     * @description Accepts decimal digits and rejects values outside the safe integer range.
+     * @param variableName - The environment variable to read.
+     * @param defaultValue - The value used when the setting is unset or blank.
+     * @returns The configured integer or its default.
+     */
+    public static getPositiveInteger(variableName: string, defaultValue: number): number {
+        const value = this.getString(variableName, false)?.trim()
+        if (!value) return defaultValue
+
+        const parsedValue = Number(value)
+        if (!/^[0-9]+$/.test(value) || !Number.isSafeInteger(parsedValue) || parsedValue < 1) {
+            throw new EnvironmentVariableError(`${variableName} must be a positive safe integer.`, variableName)
+        }
+        return parsedValue
+    }
+
+    /**
      * @summary Gets a port environment variable.
      * @param variableName - The name of the environment variable.
      * @param required - Whether the environment variable is required.

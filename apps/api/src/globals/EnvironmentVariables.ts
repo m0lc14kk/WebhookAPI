@@ -30,6 +30,20 @@ class EnvironmentVariables {
     public static readonly CACHE_URL: URL | undefined = EnvironmentVariablesDataManager.getCacheUrl()
 
     /**
+     * @summary Maximum Discord forwarding requests per IP in one window.
+     * @description Defaults to 60 when the setting is omitted.
+     */
+    public static readonly SECURITY_RATE_LIMIT_MAX_REQUESTS: number =
+        EnvironmentVariablesDataManager.getPositiveInteger("SECURITY_RATE_LIMIT_MAX_REQUESTS", 60)
+
+    /**
+     * @summary Duration of a Discord forwarding rate-limit window in milliseconds.
+     * @description Defaults to one minute when the setting is omitted.
+     */
+    public static readonly SECURITY_RATE_LIMIT_WINDOW_MILLISECONDS: number =
+        EnvironmentVariablesDataManager.getPositiveInteger("SECURITY_RATE_LIMIT_WINDOW_MILLISECONDS", 60_000)
+
+    /**
      * @summary Initializes variable validation.
      */
     static {
