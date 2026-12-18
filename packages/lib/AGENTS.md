@@ -1,5 +1,7 @@
 # Bedrock Discord - a library for Script API in Bedrock Add-ons
 
+Follow the [root guidelines](../../AGENTS.md) for repository-wide conventions, including [JSDoc documentation](../../AGENTS.md#jsdoc-documentation).
+
 Point of this library/extension is to allow developers to connect with Discord API, such as sending webhook messages, fetching Discord channels, etc. directly from add-ons.
 
 ## Sources of truth
@@ -32,15 +34,6 @@ Keep related classes in their feature directory. Follow the local layout for man
 - Follow the owning layer and feature. Use `src/models/sdk/` for Discord-facing contracts, `src/models/internal/` for transport and private implementation contracts, and `src/models/data/` for general data utilities.
 - Within a feature, use its existing subdivisions. For example, sticker resource shapes and enums live under `src/models/sdk/stickers/base/`, and sticker request options, response envelopes, and upload adapter contracts live under `src/models/sdk/stickers/client/`.
 - Use `interfaces/`, `types/`, and `enums/` for their corresponding declarations. For component models, follow the applicable component family, such as `src/models/sdk/components/buttons/enums/ButtonStyle.ts`.
-
-## JSDoc documentation
-
-Document symbols with JSDoc in the style already used in this package.
-
-- Every documented symbol needs both `@summary` and `@description`.
-- `@description` must **not** repeat `@summary`. It should add more context (role, behavior, constraints).
-- Public classes outside `src/internal` must include `@example` showing basic usage of the class.
-- Classes and modules under `src/internal` do not require `@example` (internal transport plumbing, not consumer API).
 
 ## `src/internal`
 

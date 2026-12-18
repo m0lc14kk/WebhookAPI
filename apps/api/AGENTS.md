@@ -1,6 +1,6 @@
 # World API Guidelines
 
-Follow the [root guidelines](../../AGENTS.md) for repository-wide conventions.
+Follow the [root guidelines](../../AGENTS.md) for repository-wide conventions, including [JSDoc documentation](../../AGENTS.md#jsdoc-documentation).
 
 ## Project Structure
 
