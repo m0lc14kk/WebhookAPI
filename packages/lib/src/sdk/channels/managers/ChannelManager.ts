@@ -8,6 +8,7 @@ import type { Snowflake } from "../../../models/sdk/data/snowflakes/types/Snowfl
 import { DMChannel } from "../dm/DMChannel"
 import { GroupDMChannel } from "../dm/GroupDMChannel"
 import { TextChannel } from "../text/TextChannel"
+import { AnnouncementChannel } from "../text/AnnouncementChannel"
 import { CategoryChannel } from "../guild/CategoryChannel"
 import { DirectoryChannel } from "../guild/DirectoryChannel"
 import { ThreadChannel } from "../threads/ThreadChannel"
@@ -66,6 +67,8 @@ class ChannelManager {
                 return new GroupDMChannel(this, { ...data, type })
             case ChannelType.GUILD_TEXT:
                 return new TextChannel(this, { ...data, type })
+            case ChannelType.GUILD_ANNOUNCEMENT:
+                return new AnnouncementChannel(this, { ...data, type })
             case ChannelType.GUILD_CATEGORY:
                 return new CategoryChannel(this, { ...data, type })
             case ChannelType.GUILD_DIRECTORY:
