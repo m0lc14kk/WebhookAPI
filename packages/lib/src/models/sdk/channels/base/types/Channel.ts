@@ -4,6 +4,7 @@ import type { TextChannel } from "../../../../../sdk/channels/text/TextChannel"
 import type { AnnouncementChannel } from "../../../../../sdk/channels/text/AnnouncementChannel"
 import type { CategoryChannel } from "../../../../../sdk/channels/guild/CategoryChannel"
 import type { DirectoryChannel } from "../../../../../sdk/channels/guild/DirectoryChannel"
+import type { VoiceChannel } from "../../../../../sdk/channels/voice/VoiceChannel"
 import type { ThreadChannel } from "../../../../../sdk/channels/threads/ThreadChannel"
 
 /**
@@ -17,6 +18,7 @@ type Channel =
     | AnnouncementChannel
     | CategoryChannel
     | DirectoryChannel
+    | VoiceChannel
     | ThreadChannel
 
 export type { Channel }
