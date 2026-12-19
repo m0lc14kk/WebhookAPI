@@ -11,6 +11,7 @@ import { TextChannel } from "../text/TextChannel"
 import { AnnouncementChannel } from "../text/AnnouncementChannel"
 import { CategoryChannel } from "../guild/CategoryChannel"
 import { DirectoryChannel } from "../guild/DirectoryChannel"
+import { VoiceChannel } from "../voice/VoiceChannel"
 import { ThreadChannel } from "../threads/ThreadChannel"
 
 /**
@@ -73,6 +74,8 @@ class ChannelManager {
                 return new CategoryChannel(this, { ...data, type })
             case ChannelType.GUILD_DIRECTORY:
                 return new DirectoryChannel(this, { ...data, type })
+            case ChannelType.GUILD_VOICE:
+                return new VoiceChannel(this, { ...data, type })
             case ChannelType.PUBLIC_THREAD:
             case ChannelType.PRIVATE_THREAD:
             case ChannelType.ANNOUNCEMENT_THREAD:
