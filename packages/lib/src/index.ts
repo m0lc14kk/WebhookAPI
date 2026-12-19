@@ -73,3 +73,9 @@ export type { IApplicationEmojisResponse } from "./models/sdk/emojis/client/inte
  * @description Channel snapshots, REST managers, and Discord channel payloads.
  */
 export * from "./sdk/channels"
+
+/**
+ * @summary SDK guild resources.
+ * @description Guild snapshots and scoped managers for Discord guild operations.
+ */
+export * from "./sdk/guilds"
