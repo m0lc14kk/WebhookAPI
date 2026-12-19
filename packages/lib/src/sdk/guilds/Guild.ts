@@ -1,3 +1,4 @@
+import { GuildRoleManager } from "./managers/GuildRoleManager"
 import { GuildMemberManager } from "./managers/GuildMemberManager"
 import type { GuildManager } from "./managers/GuildManager"
 import type { GuildSnapshot } from "../../models/sdk/guilds/base/types/GuildSnapshot"
@@ -14,6 +15,12 @@ import { Routes } from "../globals/Routes"
  * ```
  */
 class Guild {
+    /**
+     * @summary roles.
+     * @description Scopes roles operations to this guild.
+     */
+    public readonly roles: GuildRoleManager
+
     /**
      * @summary members.
      * @description Scopes members operations to this guild.
@@ -32,6 +39,8 @@ class Guild {
         public readonly data: GuildSnapshot,
         private readonly withCounts = false,
     ) {
+        this.roles = new GuildRoleManager(this.manager.client, this.id)
+
         this.members = new GuildMemberManager(this.manager.client, this.id)
     }
     /**
