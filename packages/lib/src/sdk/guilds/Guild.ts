@@ -1,3 +1,4 @@
+import { GuildMemberManager } from "./managers/GuildMemberManager"
 import type { GuildManager } from "./managers/GuildManager"
 import type { GuildSnapshot } from "../../models/sdk/guilds/base/types/GuildSnapshot"
 import type { IGuildFetchOptions } from "../../models/sdk/guilds/client/interfaces/IGuildFetchOptions"
@@ -14,6 +15,12 @@ import { Routes } from "../globals/Routes"
  */
 class Guild {
     /**
+     * @summary members.
+     * @description Scopes members operations to this guild.
+     */
+    public readonly members: GuildMemberManager
+
+    /**
      * @summary Creates a guild snapshot.
      * @description Associates immutable response data with its originating manager.
      * @param manager - Manager that loaded the guild
@@ -24,7 +31,9 @@ class Guild {
         private readonly manager: GuildManager,
         public readonly data: GuildSnapshot,
         private readonly withCounts = false,
-    ) {}
+    ) {
+        this.members = new GuildMemberManager(this.manager.client, this.id)
+    }
     /**
      * @summary id.
      * @description Returns the field from the loaded snapshot.
