@@ -7,6 +7,7 @@ import type { Channel } from "../../../models/sdk/channels/base/types/Channel"
 import type { Snowflake } from "../../../models/sdk/data/snowflakes/types/Snowflake"
 import { DMChannel } from "../dm/DMChannel"
 import { GroupDMChannel } from "../dm/GroupDMChannel"
+import { CategoryChannel } from "../guild/CategoryChannel"
 
 /**
  * @summary Loads Discord channel snapshots.
@@ -60,6 +61,8 @@ class ChannelManager {
                 return new DMChannel(this, { ...data, type })
             case ChannelType.GROUP_DM:
                 return new GroupDMChannel(this, { ...data, type })
+            case ChannelType.GUILD_CATEGORY:
+                return new CategoryChannel(this, { ...data, type })
             default:
                 return null
         }
