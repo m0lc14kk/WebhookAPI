@@ -6,6 +6,7 @@ import type { IResourceFetchOptions } from "../../../models/sdk/client/interface
 import type { Channel } from "../../../models/sdk/channels/base/types/Channel"
 import type { Snowflake } from "../../../models/sdk/data/snowflakes/types/Snowflake"
 import { DMChannel } from "../dm/DMChannel"
+import { GroupDMChannel } from "../dm/GroupDMChannel"
 
 /**
  * @summary Loads Discord channel snapshots.
@@ -57,6 +58,8 @@ class ChannelManager {
         switch (type) {
             case ChannelType.DM:
                 return new DMChannel(this, { ...data, type })
+            case ChannelType.GROUP_DM:
+                return new GroupDMChannel(this, { ...data, type })
             default:
                 return null
         }
