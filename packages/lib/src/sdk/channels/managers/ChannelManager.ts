@@ -7,6 +7,7 @@ import type { Channel } from "../../../models/sdk/channels/base/types/Channel"
 import type { Snowflake } from "../../../models/sdk/data/snowflakes/types/Snowflake"
 import { DMChannel } from "../dm/DMChannel"
 import { GroupDMChannel } from "../dm/GroupDMChannel"
+import { TextChannel } from "../text/TextChannel"
 import { CategoryChannel } from "../guild/CategoryChannel"
 import { DirectoryChannel } from "../guild/DirectoryChannel"
 import { ThreadChannel } from "../threads/ThreadChannel"
@@ -20,7 +21,7 @@ import { ThreadChannel } from "../threads/ThreadChannel"
  * const id = "175928847299117063"
  * if (SnowflakeManager.isSnowflake(id)) {
  *     const channel = await channels.fetch(id)
- *     console.log(channel?.type)
+ *     if (channel?.type === ChannelType.GUILD_TEXT) console.log(channel.topic)
  * }
  * ```
  */
@@ -63,6 +64,8 @@ class ChannelManager {
                 return new DMChannel(this, { ...data, type })
             case ChannelType.GROUP_DM:
                 return new GroupDMChannel(this, { ...data, type })
+            case ChannelType.GUILD_TEXT:
+                return new TextChannel(this, { ...data, type })
             case ChannelType.GUILD_CATEGORY:
                 return new CategoryChannel(this, { ...data, type })
             case ChannelType.GUILD_DIRECTORY:
