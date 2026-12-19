@@ -69,6 +69,7 @@ class ChannelManager {
                 return new DirectoryChannel(this, { ...data, type })
             case ChannelType.PUBLIC_THREAD:
             case ChannelType.PRIVATE_THREAD:
+            case ChannelType.ANNOUNCEMENT_THREAD:
                 return new ThreadChannel(this, { ...data, type })
             default:
                 return null
