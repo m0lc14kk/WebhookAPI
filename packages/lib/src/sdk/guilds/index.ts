@@ -36,7 +36,9 @@ export type { IGuildChannelPosition } from "../../models/sdk/channels/client/int
  * @summary Guild members.
  * @description Public SDK surface for guild members.
  */
+export { GuildMember } from "./GuildMember"
 export { GuildMemberManager } from "./managers/GuildMemberManager"
+export { GuildMemberRoleManager } from "./managers/GuildMemberRoleManager"
 export type { ICurrentGuildMemberEditOptions } from "../../models/sdk/guilds/client/interfaces/ICurrentGuildMemberEditOptions"
 export type { IGuildMemberEditOptions } from "../../models/sdk/guilds/client/interfaces/IGuildMemberEditOptions"
 export type { IGuildMemberListOptions } from "../../models/sdk/guilds/client/interfaces/IGuildMemberListOptions"

@@ -1,3 +1,4 @@
+import { GuildMember } from "../GuildMember"
 import type { DiscordRestClient } from "../../client/DiscordRestClient"
 import type { Snowflake } from "../../../models/sdk/data/snowflakes/types/Snowflake"
 import { Routes } from "../../globals/Routes"
@@ -34,13 +35,13 @@ class GuildMemberManager {
      * @param userId - Target user snowflake
      * @param options - Cache and refresh controls
      */
-    public async fetch(userId: Snowflake, options: IResourceFetchOptions = {}): Promise<IGuildMember | null> {
+    public async fetch(userId: Snowflake, options: IResourceFetchOptions = {}): Promise<GuildMember | null> {
         const url = Routes.getGuildResource(this.guildId, `members/${Routes.guildResourceId(userId)}`)
         return this.client.fetchResource(
             url,
             async () => {
                 const response = await this.client.get<IGuildMember>(url)
-                return response.success ? (response.data ?? null) : null
+                return response.success ? this.resolve(response.data, userId) : null
             },
             options,
         )
@@ -51,12 +52,16 @@ class GuildMemberManager {
      * @description Requires the privileged guild members intent.
      * @param options - Page size and cursor
      */
-    public async list(options: IGuildMemberListOptions = {}): Promise<readonly IGuildMember[] | null> {
+    public async list(options: IGuildMemberListOptions = {}): Promise<readonly GuildMember[] | null> {
         const { limit = 100, after } = options
         const response = await this.client.get<readonly IGuildMember[]>(
             Routes.getGuildResource(this.guildId, "members", { limit, ...(after === undefined ? {} : { after }) }),
         )
-        return response.success ? (response.data ?? null) : null
+        return response.success
+            ? Array.isArray(response.data)
+                ? response.data.flatMap((data: IGuildMember) => this.resolve(data) ?? [])
+                : null
+            : null
     }
 
     /**
@@ -68,11 +73,15 @@ class GuildMemberManager {
     public async search(
         query: string,
         options: IGuildMemberSearchOptions = {},
-    ): Promise<readonly IGuildMember[] | null> {
+    ): Promise<readonly GuildMember[] | null> {
         const response = await this.client.get<readonly IGuildMember[]>(
             Routes.getGuildResource(this.guildId, "members/search", { query, limit: options.limit ?? 100 }),
         )
-        return response.success ? (response.data ?? null) : null
+        return response.success
+            ? Array.isArray(response.data)
+                ? response.data.flatMap((data: IGuildMember) => this.resolve(data) ?? [])
+                : null
+            : null
     }
 
     /**
@@ -93,7 +102,7 @@ class GuildMemberManager {
      * @param userId - Target user snowflake
      * @param options - Member attributes and reason
      */
-    public async edit(userId: Snowflake, options: IGuildMemberEditOptions): Promise<IGuildMember | null> {
+    public async edit(userId: Snowflake, options: IGuildMemberEditOptions): Promise<GuildMember | null> {
         const response = await this.client.patch<IGuildMember>(
             Routes.getGuildResource(this.guildId, `members/${Routes.guildResourceId(userId)}`),
             {
@@ -111,7 +120,7 @@ class GuildMemberManager {
         this.client.invalidateResource(
             Routes.getGuildResource(this.guildId, `members/${Routes.guildResourceId(userId)}`),
         )
-        return response.data ?? null
+        return this.resolve(response.data, userId)
     }
 
     /**
@@ -119,7 +128,7 @@ class GuildMemberManager {
      * @description Updates the authenticated bot nickname.
      * @param options - Nickname and audit reason
      */
-    public async editCurrent(options: ICurrentGuildMemberEditOptions): Promise<IGuildMember | null> {
+    public async editCurrent(options: ICurrentGuildMemberEditOptions): Promise<GuildMember | null> {
         const response = await this.client.patch<IGuildMember>(
             Routes.getGuildResource(this.guildId, "members/@me"),
             { nick: options.nick },
@@ -127,12 +136,12 @@ class GuildMemberManager {
         )
         if (!response.success) return null
         const id = response.data?.user?.id
-        if (id)
+        if (typeof id === "string" && /^\d+$/.test(id))
             this.client.invalidateResource(
                 Routes.getGuildResource(this.guildId, `members/${Routes.guildResourceId(id)}`),
             )
         else this.client.invalidateCache(Routes.getGuildResource(this.guildId, "members/"))
-        return response.data ?? null
+        return this.resolve(response.data)
     }
 
     /**
@@ -197,6 +206,17 @@ class GuildMemberManager {
         )
         this.client.invalidateResource(Routes.getGuild(this.guildId))
         return true
+    }
+    /**
+     * @summary Hydrates a member snapshot.
+     * @description Uses the route ID when an item response omits the user object.
+     * @param data - Discord member payload
+     * @param userId - Known user ID from the item route
+     */
+    private resolve(data: IGuildMember | undefined, userId?: Snowflake): GuildMember | null {
+        const id = data?.user?.id ?? userId
+        if (!data || typeof id !== "string" || !/^\d+$/.test(id)) return null
+        return new GuildMember(this, data, id)
     }
 }
 export { GuildMemberManager }
