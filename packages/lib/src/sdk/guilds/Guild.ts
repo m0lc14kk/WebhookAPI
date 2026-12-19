@@ -1,3 +1,4 @@
+import { GuildStickerManager } from "../stickers/GuildStickerManager"
 import { GuildEmojiManager } from "../emojis/managers/GuildEmojiManager"
 import { GuildBanManager } from "./managers/GuildBanManager"
 import { GuildRoleManager } from "./managers/GuildRoleManager"
@@ -17,6 +18,12 @@ import { Routes } from "../globals/Routes"
  * ```
  */
 class Guild {
+    /**
+     * @summary stickers.
+     * @description Uses the existing guild stickers API.
+     */
+    public readonly stickers: GuildStickerManager
+
     /**
      * @summary emojis.
      * @description Uses the existing guild emojis API.
@@ -53,6 +60,8 @@ class Guild {
         public readonly data: GuildSnapshot,
         private readonly withCounts = false,
     ) {
+        this.stickers = new GuildStickerManager(this.manager.client, this.id)
+
         this.emojis = new GuildEmojiManager(this.manager.client, this.id)
 
         this.bans = new GuildBanManager(this.manager.client, this.id)

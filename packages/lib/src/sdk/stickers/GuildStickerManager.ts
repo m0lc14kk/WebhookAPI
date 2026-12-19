@@ -197,6 +197,7 @@ class GuildStickerManager {
      */
     private invalidate(id: Snowflake): void {
         this.client.invalidateCache(Routes.getGuildStickers(this.guildId))
+        this.client.invalidateResource(Routes.getGuild(this.guildId))
         this.client.invalidateCache(Routes.getSticker(id))
     }
 }
