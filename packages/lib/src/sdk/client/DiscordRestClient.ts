@@ -1,6 +1,8 @@
 import type { ISticker } from "../../models/sdk/stickers/base/interfaces/ISticker"
 import type { IStickerFile } from "../../models/sdk/stickers/client/interfaces/IStickerFile"
 import type { StickerMultipartUploader } from "../../models/sdk/stickers/client/types/StickerMultipartUploader"
+import type { IMultipartFile } from "../../models/sdk/client/interfaces/IMultipartFile"
+import type { MultipartRequestUploader } from "../../models/sdk/client/types/MultipartRequestUploader"
 import type { HttpHeader } from "@minecraft/server-net"
 import { HttpClient } from "../../internal/clients/HttpClient"
 import type { IRequestResponse } from "../../models/internal/clients/http/interfaces/IRequestResponse"
@@ -45,6 +47,12 @@ class DiscordRestClient {
      * @description Optional adapter for multipart files unsupported by the Bedrock HTTP string-body API.
      */
     private multipartUploader: StickerMultipartUploader | null = null
+
+    /**
+     * @summary Multipart transport for named Discord form parts.
+     * @description Used by endpoints that send multiple or custom-named file fields.
+     */
+    private multipartRequestUploader: MultipartRequestUploader | null = null
 
     /**
      * @summary Gets the configured Discord API version.
@@ -104,6 +112,52 @@ class DiscordRestClient {
             )
         try {
             return await this.multipartUploader({ url: this.withVersion(url), method: "POST", headers, fields, file })
+        } catch (error: unknown) {
+            return { success: false, statusCode: 0, headers: [], error }
+        }
+    }
+
+    /**
+     * @summary Configures multipart requests with named file parts.
+     * @description The adapter handles multipart encoding for operations such as forum posts and CSV channel invites.
+     * @param uploader - Transport for the complete multipart request.
+     * @returns This client for chaining.
+     */
+    public setMultipartRequestUploader(uploader: MultipartRequestUploader): this {
+        if (typeof uploader !== "function") throw new TypeError("Multipart uploader must be a function.")
+        this.multipartRequestUploader = uploader
+        return this
+    }
+
+    /**
+     * @summary Sends an authenticated multipart request.
+     * @description Passes unencoded form fields and exact file bytes to the configured transport.
+     * @param url - Discord API URL.
+     * @param fields - Text parts required by the endpoint.
+     * @param files - Binary parts and their form field names.
+     * @param reason - Optional audit reason.
+     * @returns Discord's response envelope or an adapter failure.
+     */
+    public async uploadMultipart<D>(
+        url: string,
+        fields: Readonly<Record<string, string>>,
+        files: readonly IMultipartFile[],
+        reason?: string,
+    ): Promise<IRequestResponse<D>> {
+        const headers = this.getHeaders(reason)
+        if (this.multipartRequestUploader === null)
+            throw new TypeError(
+                "Configure a multipart upload adapter with DiscordRestClient.setMultipartRequestUploader first.",
+            )
+        try {
+            const response = await this.multipartRequestUploader({
+                url: this.withVersion(url),
+                method: "POST",
+                headers,
+                fields,
+                files,
+            })
+            return response as IRequestResponse<D>
         } catch (error: unknown) {
             return { success: false, statusCode: 0, headers: [], error }
         }
@@ -178,6 +232,17 @@ class DiscordRestClient {
     }
 
     /**
+     * @summary Sends an authenticated PUT request.
+     * @description Supports JSON updates and bodyless membership operations with empty success responses.
+     * @param url - Discord API URL.
+     * @param body - Optional JSON payload.
+     * @param reason - Optional audit reason.
+     */
+    public put<D = unknown>(url: string, body?: unknown, reason?: string): Promise<IRequestResponse<D>> {
+        return this.request<D>("put", url, body, reason)
+    }
+
+    /**
      * @summary Deletes a resource.
      * @description Preserves successful responses with empty bodies, including HTTP 204.
      * @param url - Discord API URL.
@@ -225,9 +290,13 @@ class DiscordRestClient {
     /**
      * @summary Delegates a JSON request.
      * @description Local configuration errors throw; transport exceptions become failed response envelopes.
+     * @param method - HTTP operation to invoke on the Bedrock transport.
+     * @param url - Discord API URL.
+     * @param body - Optional JSON payload.
+     * @param reason - Optional audit log reason.
      */
     private async request<D>(
-        method: "get" | "post" | "patch" | "delete",
+        method: "get" | "post" | "patch" | "put" | "delete",
         url: string,
         body?: unknown,
         reason?: string,

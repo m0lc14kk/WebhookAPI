@@ -48,7 +48,7 @@ class HttpClient {
 
     /**
      * @summary Resolves a URL to a Discord API URL.
-     * @description Resolves a URL to a Discord API URL by prefixing it with the Discord API base URL if it is a relative path.
+     * @description Resolves a URL to a Discord API URL by prefixing relative paths with the Discord API base URL and preserving query parameters.
      * @param url - The URL to resolve.
      * @returns The resolved URL.
      */
@@ -59,7 +59,10 @@ class HttpClient {
 
         try {
             const parsedUrl: URL = url instanceof URL ? url : new URL(url)
-            return new URL(parsedUrl.pathname, HttpClient.DISCORD_API_BASE_URL).toString()
+            const discordUrl = new URL(HttpClient.DISCORD_API_BASE_URL)
+            discordUrl.pathname = parsedUrl.pathname
+            discordUrl.search = parsedUrl.search
+            return discordUrl.toString()
         } catch {
             throw new URIError("Invalid URL while resolving URL to Discord API.")
         }

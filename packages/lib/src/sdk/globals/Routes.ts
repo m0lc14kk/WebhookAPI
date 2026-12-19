@@ -151,6 +151,173 @@ class Routes {
     public static getGuildEmoji(guildId: Snowflake, emojiId: Snowflake): string {
         return Routes.resolveUrl(`/guilds/${guildId}/emojis/${emojiId}`)
     }
+
+    /**
+     * @summary Builds the channel item route.
+     * @description Fetches, edits or deletes a channel.
+     * @param channelId - Channel snowflake.
+     */
+    public static getChannel(channelId: Snowflake): string {
+        return Routes.resolveUrl(`/channels/${Routes.channelSnowflake(channelId)}`)
+    }
+
+    /**
+     * @summary Builds a computed channel permissions route.
+     * @description Queries computed permissions for a guild member or role.
+     * @param channelId - Channel snowflake.
+     * @param kind - Kind of permission subject.
+     * @param targetId - Guild member or role snowflake.
+     * @param query - Discord query parameters for filtering or pagination.
+     */
+    public static getChannelPermissions(
+        channelId: Snowflake,
+        kind: "member" | "role",
+        targetId: Snowflake,
+        query: Record<string, string | number | boolean> = {},
+    ): string {
+        return Routes.resolveUrl(
+            `/channels/${Routes.channelSnowflake(channelId)}/permissions/${kind}/${Routes.channelSnowflake(targetId)}`,
+            query,
+        )
+    }
+
+    /**
+     * @summary Builds a permission overwrite route.
+     * @description Updates or deletes a single permission overwrite.
+     * @param channelId - Channel snowflake.
+     * @param overwriteId - Guild member or role affected by the overwrite.
+     */
+    public static getChannelPermissionOverwrite(channelId: Snowflake, overwriteId: Snowflake): string {
+        return Routes.resolveUrl(
+            `/channels/${Routes.channelSnowflake(channelId)}/permissions/${Routes.channelSnowflake(overwriteId)}`,
+        )
+    }
+
+    /**
+     * @summary Builds the channel invites route.
+     * @description Lists channel invites or creates a new invite.
+     * @param channelId - Channel snowflake.
+     */
+    public static getChannelInvites(channelId: Snowflake): string {
+        return Routes.resolveUrl(`/channels/${Routes.channelSnowflake(channelId)}/invites`)
+    }
+
+    /**
+     * @summary Builds an announcement follower route.
+     * @description Follows an announcement channel from a target channel.
+     * @param channelId - Channel snowflake.
+     */
+    public static getChannelFollowers(channelId: Snowflake): string {
+        return Routes.resolveUrl(`/channels/${Routes.channelSnowflake(channelId)}/followers`)
+    }
+
+    /**
+     * @summary Builds the voice status route.
+     * @description Updates or clears a voice channel status.
+     * @param channelId - Channel snowflake.
+     */
+    public static getChannelVoiceStatus(channelId: Snowflake): string {
+        return Routes.resolveUrl(`/channels/${Routes.channelSnowflake(channelId)}/voice-status`)
+    }
+
+    /**
+     * @summary Builds the channel typing route.
+     * @description Sends a typing indicator to a channel.
+     * @param channelId - Channel snowflake.
+     */
+    public static getChannelTyping(channelId: Snowflake): string {
+        return Routes.resolveUrl(`/channels/${Routes.channelSnowflake(channelId)}/typing`)
+    }
+
+    /**
+     * @summary Builds a group DM recipient route.
+     * @description Adds or removes a group DM recipient.
+     * @param channelId - Channel snowflake.
+     * @param userId - Discord user snowflake.
+     */
+    public static getChannelRecipient(channelId: Snowflake, userId: Snowflake): string {
+        return Routes.resolveUrl(
+            `/channels/${Routes.channelSnowflake(channelId)}/recipients/${Routes.channelSnowflake(userId)}`,
+        )
+    }
+
+    /**
+     * @summary Builds the channel thread creation route.
+     * @description Creates a standalone thread or a forum or media post.
+     * @param channelId - Channel snowflake.
+     */
+    public static getChannelThreads(channelId: Snowflake): string {
+        return Routes.resolveUrl(`/channels/${Routes.channelSnowflake(channelId)}/threads`)
+    }
+
+    /**
+     * @summary Builds the message thread creation route.
+     * @description Starts a thread from an existing channel message.
+     * @param channelId - Channel snowflake.
+     * @param messageId - Existing message snowflake.
+     */
+    public static getChannelMessageThreads(channelId: Snowflake, messageId: Snowflake): string {
+        return Routes.resolveUrl(
+            `/channels/${Routes.channelSnowflake(channelId)}/messages/${Routes.channelSnowflake(messageId)}/threads`,
+        )
+    }
+
+    /**
+     * @summary Builds the thread member collection route.
+     * @description Lists thread members with optional pagination.
+     * @param channelId - Channel snowflake.
+     * @param query - Discord query parameters for filtering or pagination.
+     */
+    public static getChannelThreadMembers(
+        channelId: Snowflake,
+        query: Record<string, string | number | boolean> = {},
+    ): string {
+        return Routes.resolveUrl(`/channels/${Routes.channelSnowflake(channelId)}/thread-members`, query)
+    }
+
+    /**
+     * @summary Builds a thread membership route.
+     * @description Targets a user or the authenticated member of the thread.
+     * @param channelId - Thread channel snowflake.
+     * @param userId - User snowflake, or @me for the authenticated user.
+     * @param query - Discord options for the member payload.
+     */
+    public static getChannelThreadMember(
+        channelId: Snowflake,
+        userId: Snowflake | "@me",
+        query: Record<string, string | number | boolean> = {},
+    ): string {
+        const member = userId === "@me" ? userId : Routes.channelSnowflake(userId)
+        return Routes.resolveUrl(`/channels/${Routes.channelSnowflake(channelId)}/thread-members/${member}`, query)
+    }
+
+    /**
+     * @summary Builds an archived thread collection route.
+     * @description Joined private archives use the current user's route; public and private archives use the parent channel collection.
+     * @param channelId - Parent channel snowflake.
+     * @param audience - Archive type and membership filter.
+     * @param query - Discord pagination parameters for the selected route.
+     */
+    public static getChannelArchivedThreads(
+        channelId: Snowflake,
+        audience: "public" | "private" | "joined",
+        query: Record<string, string | number | boolean> = {},
+    ): string {
+        const parent = `/channels/${Routes.channelSnowflake(channelId)}`
+        const path = audience === "joined" ? "/users/@me/threads/archived/private" : `/threads/archived/${audience}`
+        return Routes.resolveUrl(parent + path, query)
+    }
+
+    /**
+     * @summary Validates a snowflake before using it as a route segment.
+     * @description Discord channel routes require decimal identifiers.
+     * @param id - Candidate identifier for the channel route.
+     */
+    private static channelSnowflake(id: Snowflake): Snowflake {
+        if (typeof id !== "string" || !/^\d+$/.test(id))
+            throw new TypeError("Channel route IDs must be decimal snowflakes.")
+        return id
+    }
 }
 
 export { Routes }

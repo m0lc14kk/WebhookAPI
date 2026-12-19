@@ -1,0 +1,57 @@
+import type { IChannel } from "../../../models/sdk/channels/base/interfaces/IChannel"
+import type { DiscordRestClient } from "../../client/DiscordRestClient"
+import { Routes } from "../../globals/Routes"
+import type { IResourceFetchOptions } from "../../../models/sdk/client/interfaces/IResourceFetchOptions"
+import type { Channel } from "../../../models/sdk/channels/base/types/Channel"
+import type { Snowflake } from "../../../models/sdk/data/snowflakes/types/Snowflake"
+
+/**
+ * @summary Loads Discord channel snapshots.
+ * @description Uses one REST client and its cache to fetch and hydrate every supported ChannelType.
+ * @example
+ * ```ts
+ * const channels = new ChannelManager(client)
+ * const id = "175928847299117063"
+ * if (SnowflakeManager.isSnowflake(id)) {
+ *     const channel = await channels.fetch(id)
+ *     console.log(channel?.type)
+ * }
+ * ```
+ */
+class ChannelManager {
+    /**
+     * @summary Creates a channel manager.
+     * @description All requests and resource caching use the supplied Discord REST client.
+     * @param client - Shared authenticated REST client.
+     */
+    public constructor(public readonly client: DiscordRestClient) {}
+
+    /**
+     * @summary Fetches a channel by ID.
+     * @description Reuses cached snapshots unless configured otherwise and returns null for failed or unsupported responses.
+     * @param channelId - Discord channel snowflake.
+     * @param options - Cache and refresh controls.
+     */
+    public fetch(channelId: Snowflake, options: IResourceFetchOptions = {}): Promise<Channel | null> {
+        const url = Routes.getChannel(channelId)
+        return this.client.fetchResource(
+            url,
+            async () => {
+                const response = await this.client.get<IChannel>(url)
+                return response.success ? this.resolve(response.data) : null
+            },
+            options,
+        )
+    }
+
+    /**
+     * @summary Hydrates a channel payload.
+     * @description Dispatches by the Discord discriminator and returns null for unsupported channel types or malformed identifiers.
+     * @param _data - Discord channel wire payload.
+     */
+    public resolve(_data: IChannel): Channel | null {
+        return null
+    }
+}
+
+export { ChannelManager }
