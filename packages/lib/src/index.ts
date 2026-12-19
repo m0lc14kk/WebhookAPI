@@ -67,3 +67,9 @@ export type { IGuildEmojiEditOptions } from "./models/sdk/emojis/client/interfac
 export { ApplicationEmojiManager } from "./sdk/emojis/managers/ApplicationEmojiManager"
 export type { IApplicationEmojiCreateOptions } from "./models/sdk/emojis/client/interfaces/IApplicationEmojiCreateOptions"
 export type { IApplicationEmojisResponse } from "./models/sdk/emojis/client/interfaces/IApplicationEmojisResponse"
+
+/**
+ * @summary SDK channel resources.
+ * @description Channel snapshots, REST managers, and Discord channel payloads.
+ */
+export * from "./sdk/channels"
