@@ -102,6 +102,7 @@ class GuildEmojiManager {
         )
         if (!response.success) return null
         this.client.invalidateCache(Routes.getGuildEmojis(this.guildId))
+        this.client.invalidateResource(Routes.getGuild(this.guildId))
         return new Emoji(this.client, response.data, this.guildId)
     }
 
@@ -127,6 +128,7 @@ class GuildEmojiManager {
         const response = await this.client.patch<IEmoji>(Routes.getGuildEmoji(this.guildId, id), body, options.reason)
         if (!response.success) return null
         this.client.invalidateCache(Routes.getGuildEmojis(this.guildId))
+        this.client.invalidateResource(Routes.getGuild(this.guildId))
         return new Emoji(this.client, response.data, this.guildId)
     }
 
@@ -142,6 +144,7 @@ class GuildEmojiManager {
         const response = await this.client.delete(Routes.getGuildEmoji(this.guildId, id), reason)
         if (!response.success) return false
         this.client.invalidateCache(Routes.getGuildEmojis(this.guildId))
+        this.client.invalidateResource(Routes.getGuild(this.guildId))
         return true
     }
 

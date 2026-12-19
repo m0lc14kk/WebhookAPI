@@ -1,3 +1,4 @@
+import { GuildEmojiManager } from "../emojis/managers/GuildEmojiManager"
 import { GuildBanManager } from "./managers/GuildBanManager"
 import { GuildRoleManager } from "./managers/GuildRoleManager"
 import { GuildMemberManager } from "./managers/GuildMemberManager"
@@ -16,6 +17,12 @@ import { Routes } from "../globals/Routes"
  * ```
  */
 class Guild {
+    /**
+     * @summary emojis.
+     * @description Uses the existing guild emojis API.
+     */
+    public readonly emojis: GuildEmojiManager
+
     /**
      * @summary bans.
      * @description Scopes bans operations to this guild.
@@ -46,6 +53,8 @@ class Guild {
         public readonly data: GuildSnapshot,
         private readonly withCounts = false,
     ) {
+        this.emojis = new GuildEmojiManager(this.manager.client, this.id)
+
         this.bans = new GuildBanManager(this.manager.client, this.id)
 
         this.roles = new GuildRoleManager(this.manager.client, this.id)
