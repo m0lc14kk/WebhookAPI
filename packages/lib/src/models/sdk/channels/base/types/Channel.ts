@@ -7,6 +7,7 @@ import type { DirectoryChannel } from "../../../../../sdk/channels/guild/Directo
 import type { VoiceChannel } from "../../../../../sdk/channels/voice/VoiceChannel"
 import type { StageChannel } from "../../../../../sdk/channels/voice/StageChannel"
 import type { ForumChannel } from "../../../../../sdk/channels/threadOnly/ForumChannel"
+import type { MediaChannel } from "../../../../../sdk/channels/threadOnly/MediaChannel"
 import type { ThreadChannel } from "../../../../../sdk/channels/threads/ThreadChannel"
 
 /**
@@ -23,6 +24,7 @@ type Channel =
     | VoiceChannel
     | StageChannel
     | ForumChannel
+    | MediaChannel
     | ThreadChannel
 
 export type { Channel }
