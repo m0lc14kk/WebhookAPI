@@ -1,3 +1,4 @@
+import { GuildRole } from "../GuildRole"
 import type { DiscordRestClient } from "../../client/DiscordRestClient"
 import type { Snowflake } from "../../../models/sdk/data/snowflakes/types/Snowflake"
 import { Routes } from "../../globals/Routes"
@@ -32,13 +33,13 @@ class GuildRoleManager {
      * @param roleId - Target role snowflake
      * @param options - Cache and refresh controls
      */
-    public async fetch(roleId: Snowflake, options: IResourceFetchOptions = {}): Promise<IRole | null> {
+    public async fetch(roleId: Snowflake, options: IResourceFetchOptions = {}): Promise<GuildRole | null> {
         const url = Routes.getGuildResource(this.guildId, `roles/${Routes.guildResourceId(roleId)}`)
         return this.client.fetchResource(
             url,
             async () => {
                 const response = await this.client.get<IRole>(url)
-                return response.success ? (response.data ?? null) : null
+                return response.success ? this.resolve(response.data) : null
             },
             options,
         )
@@ -49,13 +50,17 @@ class GuildRoleManager {
      * @description Fetches the complete role collection.
      * @param options - Cache controls for this collection
      */
-    public async list(options: IResourceFetchOptions = {}): Promise<readonly IRole[] | null> {
+    public async list(options: IResourceFetchOptions = {}): Promise<readonly GuildRole[] | null> {
         const url = Routes.getGuildResource(this.guildId, "roles")
         return this.client.fetchResource(
             url,
             async () => {
                 const response = await this.client.get<readonly IRole[]>(url)
-                return response.success ? (response.data ?? null) : null
+                return response.success
+                    ? Array.isArray(response.data)
+                        ? response.data.flatMap((data: IRole) => this.resolve(data) ?? [])
+                        : null
+                    : null
             },
             options,
         )
@@ -89,7 +94,7 @@ class GuildRoleManager {
      * @description Returns the role from Discord and invalidates affected snapshots.
      * @param options - Role fields and audit reason
      */
-    public async create(options: IGuildRoleWriteOptions = {}): Promise<IRole | null> {
+    public async create(options: IGuildRoleWriteOptions = {}): Promise<GuildRole | null> {
         const response = await this.client.post<IRole>(
             Routes.getGuildResource(this.guildId, "roles"),
             {
@@ -108,7 +113,7 @@ class GuildRoleManager {
         this.client.invalidateResource(Routes.getGuildResource(this.guildId, "roles"))
         this.client.invalidateCache(Routes.getGuildResource(this.guildId, "roles/"))
         this.client.invalidateResource(Routes.getGuild(this.guildId))
-        return response.data ?? null
+        return this.resolve(response.data)
     }
 
     /**
@@ -117,7 +122,7 @@ class GuildRoleManager {
      * @param roleId - Target role snowflake
      * @param options - Role fields and audit reason
      */
-    public async edit(roleId: Snowflake, options: IGuildRoleWriteOptions): Promise<IRole | null> {
+    public async edit(roleId: Snowflake, options: IGuildRoleWriteOptions): Promise<GuildRole | null> {
         const response = await this.client.patch<IRole>(
             Routes.getGuildResource(this.guildId, `roles/${Routes.guildResourceId(roleId)}`),
             {
@@ -136,7 +141,7 @@ class GuildRoleManager {
         this.client.invalidateResource(Routes.getGuildResource(this.guildId, "roles"))
         this.client.invalidateCache(Routes.getGuildResource(this.guildId, "roles/"))
         this.client.invalidateResource(Routes.getGuild(this.guildId))
-        return response.data ?? null
+        return this.resolve(response.data)
     }
 
     /**
@@ -148,7 +153,7 @@ class GuildRoleManager {
     public async setPositions(
         positions: readonly IGuildRolePosition[],
         reason?: string,
-    ): Promise<readonly IRole[] | null> {
+    ): Promise<readonly GuildRole[] | null> {
         const response = await this.client.patch<readonly IRole[]>(
             Routes.getGuildResource(this.guildId, "roles"),
             positions,
@@ -158,7 +163,7 @@ class GuildRoleManager {
         this.client.invalidateResource(Routes.getGuildResource(this.guildId, "roles"))
         this.client.invalidateCache(Routes.getGuildResource(this.guildId, "roles/"))
         this.client.invalidateResource(Routes.getGuild(this.guildId))
-        return response.data ?? null
+        return Array.isArray(response.data) ? response.data.flatMap((data: IRole) => this.resolve(data) ?? []) : null
     }
 
     /**
@@ -178,6 +183,15 @@ class GuildRoleManager {
         this.client.invalidateResource(Routes.getGuild(this.guildId))
         this.client.invalidateCache(Routes.getGuildResource(this.guildId, "members/"))
         return true
+    }
+    /**
+     * @summary Hydrates a role snapshot.
+     * @description Requires an ID so item methods can address the role.
+     * @param data - Discord role payload
+     */
+    private resolve(data: IRole | undefined): GuildRole | null {
+        if (!data || typeof data.id !== "string" || !/^\d+$/.test(data.id)) return null
+        return new GuildRole(this, data)
     }
 }
 export { GuildRoleManager }

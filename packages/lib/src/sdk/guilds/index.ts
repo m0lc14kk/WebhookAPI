@@ -49,6 +49,7 @@ export type { IGuildMember } from "../../models/sdk/guilds/members/interfaces/IG
  * @summary Guild roles.
  * @description Public SDK surface for guild roles.
  */
+export { GuildRole } from "./GuildRole"
 export { GuildRoleManager } from "./managers/GuildRoleManager"
 export type { IRole } from "../../models/sdk/roles/base/interfaces/IRole"
 export type { IGuildRolePosition } from "../../models/sdk/roles/client/interfaces/IGuildRolePosition"
