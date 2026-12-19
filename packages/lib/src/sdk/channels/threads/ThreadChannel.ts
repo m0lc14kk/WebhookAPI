@@ -1,4 +1,5 @@
 import type { IChannel } from "../../../models/sdk/channels/base/interfaces/IChannel"
+import { ChannelType } from "../../../models/sdk/channels/base/enums/ChannelType"
 import type { ChannelManager } from "../managers/ChannelManager"
 import { Routes } from "../../globals/Routes"
 import { BaseChannel } from "../BaseChannel"
@@ -101,6 +102,8 @@ class ThreadChannel extends BaseChannel<ThreadChannelType> {
      * @param options - Thread settings and optional audit reason.
      */
     public async edit(options: IThreadEditOptions): Promise<ThreadChannel | null> {
+        if (options.invitable !== undefined && this.type !== ChannelType.PRIVATE_THREAD)
+            throw new TypeError("Only private threads support the invitable setting.")
         const channel = await this.update(
             {
                 name: options.name,

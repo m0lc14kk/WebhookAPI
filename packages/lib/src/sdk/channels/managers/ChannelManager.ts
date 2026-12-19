@@ -68,6 +68,7 @@ class ChannelManager {
             case ChannelType.GUILD_DIRECTORY:
                 return new DirectoryChannel(this, { ...data, type })
             case ChannelType.PUBLIC_THREAD:
+            case ChannelType.PRIVATE_THREAD:
                 return new ThreadChannel(this, { ...data, type })
             default:
                 return null
