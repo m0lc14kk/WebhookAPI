@@ -1,11 +1,12 @@
 import type { DMChannel } from "../../../../../sdk/channels/dm/DMChannel"
 import type { GroupDMChannel } from "../../../../../sdk/channels/dm/GroupDMChannel"
 import type { CategoryChannel } from "../../../../../sdk/channels/guild/CategoryChannel"
+import type { DirectoryChannel } from "../../../../../sdk/channels/guild/DirectoryChannel"
 
 /**
  * @summary Concrete channel snapshots.
  * @description The ChannelType discriminator narrows fetched snapshots to the supported channel class.
  */
-type Channel = DMChannel | GroupDMChannel | CategoryChannel
+type Channel = DMChannel | GroupDMChannel | CategoryChannel | DirectoryChannel
 
 export type { Channel }
