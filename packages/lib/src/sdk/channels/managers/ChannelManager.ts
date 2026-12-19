@@ -9,6 +9,7 @@ import { DMChannel } from "../dm/DMChannel"
 import { GroupDMChannel } from "../dm/GroupDMChannel"
 import { CategoryChannel } from "../guild/CategoryChannel"
 import { DirectoryChannel } from "../guild/DirectoryChannel"
+import { ThreadChannel } from "../threads/ThreadChannel"
 
 /**
  * @summary Loads Discord channel snapshots.
@@ -66,6 +67,8 @@ class ChannelManager {
                 return new CategoryChannel(this, { ...data, type })
             case ChannelType.GUILD_DIRECTORY:
                 return new DirectoryChannel(this, { ...data, type })
+            case ChannelType.PUBLIC_THREAD:
+                return new ThreadChannel(this, { ...data, type })
             default:
                 return null
         }
