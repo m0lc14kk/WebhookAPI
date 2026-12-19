@@ -1,9 +1,4 @@
-import {
-    assertEmojiId,
-    assertEmojiImage,
-    assertEmojiName,
-    assertEmojiRoles,
-} from "../../../internal/emojis/EmojiValidation"
+import { EmojiValidation } from "../../../internal/emojis/EmojiValidation"
 import type { Snowflake } from "../../../models/sdk/data/snowflakes/types/Snowflake"
 import type { IEmoji } from "../../../models/sdk/emojis/base/interfaces/IEmoji"
 import type { IResourceFetchOptions } from "../../../models/sdk/client/interfaces/IResourceFetchOptions"
@@ -34,7 +29,7 @@ class GuildEmojiManager {
         public readonly client: DiscordRestClient,
         public readonly guildId: Snowflake,
     ) {
-        assertEmojiId(guildId)
+        EmojiValidation.assertId(guildId)
     }
 
     /**
@@ -53,9 +48,15 @@ class GuildEmojiManager {
      * @returns Emoji snapshot, or null on request failure.
      */
     public fetch(id: Snowflake, options?: IResourceFetchOptions): Promise<Emoji | null>
+    /**
+     * @summary Fetches one emoji or lists all emojis.
+     * @description Uses the item route when an ID is supplied and the collection route otherwise.
+     * @param id - Custom emoji snowflake to fetch, if provided.
+     * @param options - Cache controls for the request.
+     */
     public fetch(id?: Snowflake, options: IResourceFetchOptions = {}): Promise<Emoji | readonly Emoji[] | null> {
         if (id !== undefined) {
-            assertEmojiId(id)
+            EmojiValidation.assertId(id)
             const url = Routes.getGuildEmoji(this.guildId, id)
             return this.client.fetchResource(
                 url,
@@ -86,10 +87,10 @@ class GuildEmojiManager {
     public async create(options: IGuildEmojiCreateOptions): Promise<Emoji | null> {
         if (!options || typeof options !== "object")
             throw new TypeError("Guild emoji creation options must be an object.")
-        assertEmojiName(options.name)
-        assertEmojiImage(options.image)
+        EmojiValidation.assertName(options.name)
+        EmojiValidation.assertImage(options.image)
         const roles = options.roles === undefined ? [] : options.roles
-        assertEmojiRoles(roles)
+        EmojiValidation.assertRoles(roles)
         const response = await this.client.post<IEmoji>(
             Routes.getGuildEmojis(this.guildId),
             {
@@ -116,11 +117,11 @@ class GuildEmojiManager {
         if (!options || typeof options !== "object") throw new TypeError("Guild emoji edit options must be an object.")
         const body: Record<string, unknown> = {}
         if (options.name !== undefined) {
-            assertEmojiName(options.name)
+            EmojiValidation.assertName(options.name)
             body.name = options.name
         }
         if (options.roles !== undefined) {
-            if (options.roles !== null) assertEmojiRoles(options.roles)
+            if (options.roles !== null) EmojiValidation.assertRoles(options.roles)
             body.roles = options.roles
         }
         const response = await this.client.patch<IEmoji>(Routes.getGuildEmoji(this.guildId, id), body, options.reason)
@@ -147,6 +148,7 @@ class GuildEmojiManager {
     /**
      * @summary Resolves a guild mutation target.
      * @description Rejects Unicode, known application ownership and foreign guild snapshots before making a request.
+     * @param emojiOrId - Emoji snapshot or custom emoji snowflake.
      */
     private resolveId(emojiOrId: Emoji | Snowflake): Snowflake {
         if (emojiOrId instanceof Emoji) {
@@ -154,7 +156,7 @@ class GuildEmojiManager {
                 throw new TypeError("Emoji must belong to this guild.")
         }
         const id = emojiOrId instanceof Emoji ? emojiOrId.id : emojiOrId
-        assertEmojiId(id)
+        EmojiValidation.assertId(id)
         return id
     }
 }

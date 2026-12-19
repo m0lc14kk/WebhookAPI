@@ -1,4 +1,4 @@
-import { assertEmojiId, assertEmojiName } from "../../internal/emojis/EmojiValidation"
+import { EmojiValidation } from "../../internal/emojis/EmojiValidation"
 import type { Snowflake } from "../../models/sdk/data/snowflakes/types/Snowflake"
 import type { IApplicationEmoji } from "../../models/sdk/emojis/base/interfaces/IApplicationEmoji"
 import type { IApplicationEmojiEditOptions } from "../../models/sdk/emojis/client/interfaces/IApplicationEmojiEditOptions"
@@ -31,9 +31,9 @@ class ApplicationEmoji extends Emoji {
         public readonly applicationId: Snowflake,
     ) {
         super(client, data)
-        assertEmojiId(applicationId)
-        assertEmojiId(data.id)
-        assertEmojiName(data.name)
+        EmojiValidation.assertId(applicationId)
+        EmojiValidation.assertId(data.id)
+        EmojiValidation.assertName(data.name)
     }
 
     /**
@@ -79,7 +79,7 @@ class ApplicationEmoji extends Emoji {
     public async edit(options: IApplicationEmojiEditOptions): Promise<ApplicationEmoji | null> {
         if (!options || typeof options !== "object")
             throw new TypeError("Application emoji edit options must be an object.")
-        assertEmojiName(options.name)
+        EmojiValidation.assertName(options.name)
         const response = await this.client.patch<IApplicationEmoji>(
             Routes.getApplicationEmoji(this.applicationId, this.id),
             { name: options.name },

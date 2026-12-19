@@ -1,4 +1,4 @@
-import { assertEmojiId, assertEmojiImage, assertEmojiName } from "../../../internal/emojis/EmojiValidation"
+import { EmojiValidation } from "../../../internal/emojis/EmojiValidation"
 import type { Snowflake } from "../../../models/sdk/data/snowflakes/types/Snowflake"
 import type { IApplicationEmoji } from "../../../models/sdk/emojis/base/interfaces/IApplicationEmoji"
 import type { IResourceFetchOptions } from "../../../models/sdk/client/interfaces/IResourceFetchOptions"
@@ -32,7 +32,7 @@ class ApplicationEmojiManager {
         public readonly client: DiscordRestClient,
         public readonly applicationId: Snowflake,
     ) {
-        assertEmojiId(applicationId)
+        EmojiValidation.assertId(applicationId)
     }
 
     /**
@@ -51,12 +51,18 @@ class ApplicationEmojiManager {
      * @returns Snapshot, or null on request failure.
      */
     public fetch(id: Snowflake, options?: IResourceFetchOptions): Promise<ApplicationEmoji | null>
+    /**
+     * @summary Fetches one emoji or lists all emojis.
+     * @description Uses the item route when an ID is supplied and the collection route otherwise.
+     * @param id - Custom emoji snowflake to fetch, if provided.
+     * @param options - Cache controls for the request.
+     */
     public fetch(
         id?: Snowflake,
         options: IResourceFetchOptions = {},
     ): Promise<ApplicationEmoji | readonly ApplicationEmoji[] | null> {
         if (id !== undefined) {
-            assertEmojiId(id)
+            EmojiValidation.assertId(id)
             const url = Routes.getApplicationEmoji(this.applicationId, id)
             return this.client.fetchResource(
                 url,
@@ -91,8 +97,8 @@ class ApplicationEmojiManager {
     public async create(options: IApplicationEmojiCreateOptions): Promise<ApplicationEmoji | null> {
         if (!options || typeof options !== "object")
             throw new TypeError("Application emoji creation options must be an object.")
-        assertEmojiName(options.name)
-        assertEmojiImage(options.image)
+        EmojiValidation.assertName(options.name)
+        EmojiValidation.assertImage(options.image)
         const response = await this.client.post<IApplicationEmoji>(Routes.getApplicationEmojis(this.applicationId), {
             name: options.name,
             image: options.image,
@@ -116,7 +122,7 @@ class ApplicationEmojiManager {
         const id = this.resolveId(emojiOrId)
         if (!options || typeof options !== "object")
             throw new TypeError("Application emoji edit options must be an object.")
-        assertEmojiName(options.name)
+        EmojiValidation.assertName(options.name)
         const response = await this.client.patch<IApplicationEmoji>(
             Routes.getApplicationEmoji(this.applicationId, id),
             { name: options.name },
@@ -143,6 +149,7 @@ class ApplicationEmojiManager {
     /**
      * @summary Resolves an application mutation target.
      * @description Rejects Unicode emoji, known guild ownership and snapshots belonging to another application.
+     * @param emojiOrId - Emoji snapshot or custom emoji snowflake.
      */
     private resolveId(emojiOrId: Emoji | Snowflake): Snowflake {
         if (emojiOrId instanceof Emoji) {
@@ -153,7 +160,7 @@ class ApplicationEmojiManager {
                 throw new TypeError("Emoji must belong to this application.")
         }
         const id = emojiOrId instanceof Emoji ? emojiOrId.id : emojiOrId
-        assertEmojiId(id)
+        EmojiValidation.assertId(id)
         return id
     }
 }

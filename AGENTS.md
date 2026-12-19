@@ -22,11 +22,15 @@ Use Bun 1.3 or newer. Run `bun install --frozen-lockfile` at the repository root
 
 Follow Oxfmt and Oxlint. Use four spaces, double quotes, trailing commas where supported, and omit semicolons in TypeScript. Match nearby naming conventions, such as `DiscordRestClient.ts` for classes, `IRequestResponse.ts` for interfaces, and `page.tsx` for Next.js routes.
 
+- Explicitly declare the accessibility of TypeScript class members, including constructors, with `public`, `protected`, or `private`.
+- For a static-only class, use a `private` constructor when the class is intended to be neither instantiated nor extended. Use a `protected` constructor when subclasses should be able to call it but direct instantiation should be prevented.
+
 ## JSDoc documentation
 
 Document new and changed TypeScript symbols with JSDoc. Match the style of nearby code.
 
 - Include both `@summary` and `@description`. Use the description to add context about the symbol's role, behavior, or constraints beyond the summary.
+- Document every parameter with a named `@param` tag and a description, including optional and defaulted parameters.
 - Include an `@example` showing basic usage for classes intended for consumers of a component's public API.
 - Internal classes and modules can omit examples. Internal code supports a component's implementation and is intended for use within that component. A component may keep it in `src/internal/` or identify it through its public entry points and local guide.
 
