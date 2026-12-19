@@ -11,16 +11,19 @@ interface IUserNameplate {
      * @description Snowflake of the shop SKU this nameplate belongs to.
      */
     readonly skuId: Snowflake
+
     /**
      * @summary Asset path.
      * @description Path fragment used to build the nameplate CDN URL.
      */
     readonly asset: string
+
     /**
      * @summary Accessibility label.
      * @description Human-readable label; currently unused by Discord.
      */
     readonly label: string
+
     /**
      * @summary Background palette.
      * @description Named color applied behind the nameplate artwork.

@@ -11,11 +11,13 @@ interface IArchivedThreadPage {
      * @description Hydrated snapshots in Discord's response order.
      */
     readonly threads: readonly ThreadChannel[]
+
     /**
      * @summary Current user's memberships.
      * @description Memberships for returned threads the caller has joined.
      */
     readonly members: readonly IThreadMember[]
+
     /**
      * @summary Pagination flag.
      * @description Indicates that Discord may have another page.

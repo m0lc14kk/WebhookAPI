@@ -1,4 +1,5 @@
 import type { IGuild } from "../interfaces/IGuild"
+
 /**
  * @summary Guild snapshot data.
  * @description Keeps optional fields absent when Discord omits them.

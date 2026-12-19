@@ -5,6 +5,7 @@ import type { IResourceFetchOptions } from "../../../models/sdk/client/interface
 import type { IGuildBan } from "../../../models/sdk/guilds/bans/interfaces/IGuildBan"
 import type { IGuildBanListOptions } from "../../../models/sdk/guilds/client/interfaces/IGuildBanListOptions"
 import type { IGuildBanCreateOptions } from "../../../models/sdk/guilds/client/interfaces/IGuildBanCreateOptions"
+
 /**
  * @summary GuildBanManager.
  * @description Manages bans for one guild through a shared REST client.
@@ -24,6 +25,7 @@ class GuildBanManager {
         public readonly client: DiscordRestClient,
         public readonly guildId: Snowflake,
     ) {}
+
     /**
      * @summary Fetches one ban.
      * @description Caches existing bans only.
@@ -41,6 +43,7 @@ class GuildBanManager {
             options,
         )
     }
+
     /**
      * @summary Lists one ban page.
      * @description Supports a before or after cursor.
@@ -56,6 +59,7 @@ class GuildBanManager {
         )
         return response.success ? (response.data ?? null) : null
     }
+
     /**
      * @summary Bans a user.
      * @description Handles the empty response and invalidates the removed member.
@@ -76,6 +80,7 @@ class GuildBanManager {
         this.client.invalidateResource(Routes.getGuild(this.guildId))
         return true
     }
+
     /**
      * @summary Removes a ban.
      * @description Invalidates the ban after Discord confirms removal.

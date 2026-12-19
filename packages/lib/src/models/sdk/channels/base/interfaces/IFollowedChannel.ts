@@ -10,6 +10,7 @@ interface IFollowedChannel {
      * @description Identifies the announcement channel being followed.
      */
     readonly channel_id: Snowflake
+
     /**
      * @summary Target webhook ID.
      * @description Identifies the webhook created to relay announcements.

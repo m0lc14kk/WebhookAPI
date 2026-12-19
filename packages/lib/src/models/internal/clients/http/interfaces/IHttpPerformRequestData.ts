@@ -12,11 +12,13 @@ interface IHttpPerformRequestData {
      * @description HTTP headers of the request.
      */
     readonly headers?: HttpHeader[]
+
     /**
      * @summary The body of the request.
      * @description The body of the request.
      */
     readonly body?: unknown
+
     /**
      * @summary The timeout of the request.
      * @description The timeout of the request.

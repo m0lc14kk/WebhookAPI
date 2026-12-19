@@ -8,6 +8,7 @@ interface IModifyWebhookPayload {
      * @description Replaces the webhook's display name when provided.
      */
     readonly name?: string
+
     /**
      * @summary Default webhook avatar.
      * @description Discord [image data](https://docs.discord.com/developers/reference#image-data) URI, or `null` to clear the avatar.

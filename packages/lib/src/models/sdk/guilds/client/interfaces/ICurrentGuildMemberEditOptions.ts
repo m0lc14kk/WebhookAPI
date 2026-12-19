@@ -8,6 +8,7 @@ interface ICurrentGuildMemberEditOptions {
      * @description Value for nick in this contract.
      */
     readonly nick?: string | null
+
     /**
      * @summary Audit-log reason.
      * @description Value for reason in this contract.

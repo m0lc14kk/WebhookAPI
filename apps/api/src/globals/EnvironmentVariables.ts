@@ -23,6 +23,7 @@ class EnvironmentVariables {
      * @description Environment that node is running in.
      */
     public static readonly NODE_ENV: NodeEnvironment = EnvironmentVariablesDataManager.getNodeEnvironment()
+
     /**
      * @summary Optional Redis-compatible cache connection.
      * @description An empty value disables the shared cache.

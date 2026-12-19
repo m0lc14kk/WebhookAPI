@@ -8,6 +8,7 @@ interface IArchivedThreadFetchOptions<T extends string = string> {
      * @description Only returns threads before this time or ID, depending on the route.
      */
     readonly before?: T
+
     /**
      * @summary Page size.
      * @description Upper bound on archived threads to request.

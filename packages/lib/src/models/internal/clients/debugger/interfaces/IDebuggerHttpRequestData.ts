@@ -10,6 +10,7 @@ interface IDebuggerHttpRequestData {
      * @description Absolute URL the backend should request.
      */
     readonly uri: string
+
     /**
      * @summary Fetch-style init options.
      * @description Method, headers, and body forwarded to the backend HTTP client.

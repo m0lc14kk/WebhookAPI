@@ -8,16 +8,19 @@ enum StickerFormatType {
      * @description Static PNG image.
      */
     PNG = 1,
+
     /**
      * @summary APNG sticker.
      * @description Animated PNG image.
      */
     APNG = 2,
+
     /**
      * @summary LOTTIE sticker.
      * @description Lottie JSON animation.
      */
     LOTTIE = 3,
+
     /**
      * @summary GIF sticker.
      * @description Animated GIF image.

@@ -8,11 +8,13 @@ enum GuildExplicitContentFilterLevel {
      * @description Media content will not be scanned.
      */
     DISABLED = 0,
+
     /**
      * @summary Members without roles.
      * @description Media sent by members without roles will be scanned.
      */
     MEMBERS_WITHOUT_ROLES = 1,
+
     /**
      * @summary All members.
      * @description Media sent by all members will be scanned.

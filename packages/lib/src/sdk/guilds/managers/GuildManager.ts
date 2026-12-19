@@ -7,6 +7,7 @@ import type { IGuildPreview } from "../../../models/sdk/guilds/base/interfaces/I
 import type { IGuildFetchOptions } from "../../../models/sdk/guilds/client/interfaces/IGuildFetchOptions"
 import { mapGuild } from "../../../internal/guilds/mapGuild"
 import { SnowflakeManager } from "../../data/SnowflakeManager"
+
 /**
  * @summary GuildManager.
  * @description Client-scoped entry point for guild snapshots and previews.
@@ -22,6 +23,7 @@ class GuildManager {
      * @param client - Shared REST client
      */
     public constructor(public readonly client: DiscordRestClient) {}
+
     /**
      * @summary Fetches a guild.
      * @description Caches snapshots by guild and count query.
@@ -39,6 +41,7 @@ class GuildManager {
             options,
         )
     }
+
     /**
      * @summary Fetches a guild preview.
      * @description Returns preview data without hydrating a full guild.
@@ -48,6 +51,7 @@ class GuildManager {
         const response = await this.client.get<IGuildPreview>(Routes.getGuildResource(id, "preview"))
         return response.success ? response.data : null
     }
+
     /**
      * @summary Hydrates a guild snapshot.
      * @description Accepts omitted optional fields and rejects payloads without a guild identity.

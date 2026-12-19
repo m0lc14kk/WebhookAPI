@@ -29,6 +29,7 @@ class ImageDataManager {
     public static isImageData(value: unknown): value is string {
         return typeof value === "string" && this.IMAGE_DATA_PATTERN.test(value)
     }
+
     /**
      * @summary Checks emoji image data.
      * @description Accepts canonical base64 JPEG, PNG, GIF, WebP and AVIF URIs without changing avatar validation.

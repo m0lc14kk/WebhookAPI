@@ -10,21 +10,25 @@ interface ISelectOption {
      * @description Text shown to the user. Maximum 100 characters.
      */
     readonly label: string
+
     /**
      * @summary Option value.
      * @description Developer-defined value returned in the interaction. Maximum 100 characters.
      */
     readonly value: string
+
     /**
      * @summary Option description.
      * @description Additional text under the label. Maximum 100 characters.
      */
     readonly description?: string
+
     /**
      * @summary Option emoji.
      * @description Partial emoji shown beside the label (`name`, `id`, and optional `animated`).
      */
     readonly emoji?: IPartialEmoji
+
     /**
      * @summary Default selection.
      * @description When `true`, this option is selected when the menu opens.

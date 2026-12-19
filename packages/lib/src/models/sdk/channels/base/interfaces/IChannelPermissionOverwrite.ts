@@ -11,16 +11,19 @@ interface IChannelPermissionOverwrite {
      * @description Identifies a guild role or user.
      */
     readonly id: Snowflake
+
     /**
      * @summary Target kind.
      * @description Determines which resource the target ID represents.
      */
     readonly type: PermissionOverwriteType
+
     /**
      * @summary Allowed permissions.
      * @description Decimal bitfield of explicitly granted permissions.
      */
     readonly allow: string
+
     /**
      * @summary Denied permissions.
      * @description Decimal bitfield of explicitly denied permissions.

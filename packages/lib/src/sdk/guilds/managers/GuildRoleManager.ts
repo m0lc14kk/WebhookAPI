@@ -5,6 +5,7 @@ import type { IResourceFetchOptions } from "../../../models/sdk/client/interface
 import type { IRole } from "../../../models/sdk/roles/base/interfaces/IRole"
 import type { IGuildRoleWriteOptions } from "../../../models/sdk/roles/client/interfaces/IGuildRoleWriteOptions"
 import type { IGuildRolePosition } from "../../../models/sdk/roles/client/interfaces/IGuildRolePosition"
+
 /**
  * @summary GuildRoleManager.
  * @description Manages roles for one guild through a shared REST client.
@@ -24,6 +25,7 @@ class GuildRoleManager {
         public readonly client: DiscordRestClient,
         public readonly guildId: Snowflake,
     ) {}
+
     /**
      * @summary Fetches a role.
      * @description Caches the role by guild and role snowflake.
@@ -41,6 +43,7 @@ class GuildRoleManager {
             options,
         )
     }
+
     /**
      * @summary Lists guild roles.
      * @description Fetches the complete role collection.
@@ -57,6 +60,7 @@ class GuildRoleManager {
             options,
         )
     }
+
     /**
      * @summary Fetches computed role permissions.
      * @description Returns the combined role and everyone permission bitfield.
@@ -68,6 +72,7 @@ class GuildRoleManager {
         )
         return response.success ? (response.data?.permissions ?? null) : null
     }
+
     /**
      * @summary Fetches role member counts.
      * @description Returns counts indexed by role ID without the everyone role.
@@ -78,6 +83,7 @@ class GuildRoleManager {
         )
         return response.success ? (response.data ?? null) : null
     }
+
     /**
      * @summary create guild role.
      * @description Returns the role from Discord and invalidates affected snapshots.
@@ -104,6 +110,7 @@ class GuildRoleManager {
         this.client.invalidateResource(Routes.getGuild(this.guildId))
         return response.data ?? null
     }
+
     /**
      * @summary edit guild role.
      * @description Returns the role from Discord and invalidates affected snapshots.
@@ -131,6 +138,7 @@ class GuildRoleManager {
         this.client.invalidateResource(Routes.getGuild(this.guildId))
         return response.data ?? null
     }
+
     /**
      * @summary Reorders guild roles.
      * @description Returns all roles with updated hierarchy positions.
@@ -152,6 +160,7 @@ class GuildRoleManager {
         this.client.invalidateResource(Routes.getGuild(this.guildId))
         return response.data ?? null
     }
+
     /**
      * @summary Deletes a role.
      * @description Invalidates member snapshots that may reference the deleted role.

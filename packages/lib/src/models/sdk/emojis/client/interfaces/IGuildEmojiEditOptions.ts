@@ -10,11 +10,13 @@ interface IGuildEmojiEditOptions {
      * @description Optional nonempty replacement name.
      */
     readonly name?: string
+
     /**
      * @summary Allowed roles.
      * @description Null and empty arrays are preserved in the JSON payload.
      */
     readonly roles?: readonly Snowflake[] | null
+
     /**
      * @summary Audit reason.
      * @description Optional explanation sent outside the JSON body.

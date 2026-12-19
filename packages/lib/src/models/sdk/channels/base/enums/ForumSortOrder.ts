@@ -8,6 +8,7 @@ enum ForumSortOrder {
      * @description Most recently active posts appear first.
      */
     LATEST_ACTIVITY = 0,
+
     /**
      * @summary Creation time.
      * @description Most recently created posts appear first.

@@ -10,16 +10,19 @@ interface IThreadFromMessageOptions {
      * @description Title of the new thread.
      */
     readonly name: string
+
     /**
      * @summary Archive interval.
      * @description Minutes of inactivity before automatic archival.
      */
     readonly autoArchiveDuration?: ThreadAutoArchiveDuration
+
     /**
      * @summary Slowmode interval.
      * @description Seconds a user waits between messages or thread creation, where supported.
      */
     readonly rateLimitPerUser?: number | null
+
     /**
      * @summary Audit log reason.
      * @description Sent in the request header when supplied.

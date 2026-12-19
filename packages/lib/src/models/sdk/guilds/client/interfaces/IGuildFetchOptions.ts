@@ -1,4 +1,5 @@
 import type { IResourceFetchOptions } from "../../../client/interfaces/IResourceFetchOptions"
+
 /**
  * @summary GuildFetchOptions.
  * @description Typed Discord guild resource data or request parameters.

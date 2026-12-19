@@ -8,6 +8,7 @@ enum VideoQualityMode {
      * @description Discord selects the quality.
      */
     AUTO = 1,
+
     /**
      * @summary Full quality.
      * @description Uses a 720p camera stream.

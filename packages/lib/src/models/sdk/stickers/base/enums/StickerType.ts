@@ -8,6 +8,7 @@ enum StickerType {
      * @description An official sticker belonging to a pack.
      */
     STANDARD = 1,
+
     /**
      * @summary GUILD sticker.
      * @description A custom sticker uploaded to a guild.

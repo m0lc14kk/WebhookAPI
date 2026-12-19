@@ -8,6 +8,7 @@ enum TextInputStyle {
      * @description Single-line text field.
      */
     SHORT = 1,
+
     /**
      * @summary Paragraph input.
      * @description Multi-line text field.

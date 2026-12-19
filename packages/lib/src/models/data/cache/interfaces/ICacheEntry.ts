@@ -9,6 +9,7 @@ interface ICacheEntry<T = unknown> {
      * @description The data stored for a namespace and key.
      */
     readonly value: T
+
     /**
      * @summary Expiry timestamp.
      * @description Unix time in milliseconds after which the entry is stale, or `null` when the entry does not expire.

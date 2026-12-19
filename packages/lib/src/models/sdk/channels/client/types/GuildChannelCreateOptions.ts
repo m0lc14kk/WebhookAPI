@@ -1,5 +1,6 @@
 import type { ChannelType } from "../../base/enums/ChannelType"
 import type { IGuildChannelEditOptions } from "../interfaces/IGuildChannelEditOptions"
+
 /**
  * @summary Guild channel creation options.
  * @description Discriminates fields by creatable channel type and requires a name.

@@ -64,6 +64,7 @@ class Routes {
         if (query.with_components !== undefined) params.with_components = query.with_components
         return Routes.resolveUrl(`/webhooks/${webhookId}/${webhookToken}/messages/${messageId}`, params)
     }
+
     /**
      * @summary Gets a sticker route.
      * @description Builds the global sticker resource URL.
@@ -73,6 +74,7 @@ class Routes {
     public static getSticker(stickerId: Snowflake): string {
         return Routes.resolveUrl(`/stickers/${stickerId}`)
     }
+
     /**
      * @summary Gets the pack listing route.
      * @description Builds the URL for all available standard sticker packs.
@@ -91,6 +93,7 @@ class Routes {
     public static getStickerPack(packId: Snowflake): string {
         return Routes.resolveUrl(`/sticker-packs/${packId}`)
     }
+
     /**
      * @summary Gets the guild sticker collection route.
      * @description Used to list stickers or create a new guild sticker.
@@ -111,6 +114,7 @@ class Routes {
     public static getGuildSticker(guildId: Snowflake, stickerId: Snowflake): string {
         return Routes.resolveUrl(`/guilds/${guildId}/stickers/${stickerId}`)
     }
+
     /**
      * @summary Gets the application emoji collection route.
      * @description Used for application emoji listing, creation and collection cache invalidation.
@@ -131,6 +135,7 @@ class Routes {
     public static getApplicationEmoji(applicationId: Snowflake, emojiId: Snowflake): string {
         return Routes.resolveUrl(`/applications/${applicationId}/emojis/${emojiId}`)
     }
+
     /**
      * @summary Gets the guild emoji collection route.
      * @description Used for listing and creating custom guild emojis.
@@ -317,6 +322,7 @@ class Routes {
     public static getGuild(guildId: Snowflake, withCounts = false): string {
         return Routes.resolveUrl(`/guilds/${Routes.channelSnowflake(guildId)}`, withCounts ? { with_counts: true } : {})
     }
+
     /**
      * @summary Builds a guild subresource route.
      * @description Encodes query values for SDK-defined relative paths.
@@ -331,6 +337,7 @@ class Routes {
     ): string {
         return Routes.resolveUrl(`/guilds/${Routes.channelSnowflake(guildId)}/${path}`, query)
     }
+
     /**
      * @summary Validates a guild resource identifier.
      * @description Accepts only decimal snowflakes as path segments.
@@ -339,6 +346,7 @@ class Routes {
     public static guildResourceId(id: Snowflake): Snowflake {
         return Routes.channelSnowflake(id)
     }
+
     /**
      * @summary Validates a snowflake before using it as a route segment.
      * @description Discord channel routes require decimal identifiers.

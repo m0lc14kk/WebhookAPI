@@ -40,6 +40,7 @@ class GuildEmojiManager {
      * @returns Emoji snapshots, or null on request failure.
      */
     public fetch(id?: undefined, options?: IResourceFetchOptions): Promise<readonly Emoji[] | null>
+
     /**
      * @summary Gets one guild emoji.
      * @description Calls the guild item route, where uploader information depends on permissions.
@@ -48,6 +49,7 @@ class GuildEmojiManager {
      * @returns Emoji snapshot, or null on request failure.
      */
     public fetch(id: Snowflake, options?: IResourceFetchOptions): Promise<Emoji | null>
+
     /**
      * @summary Fetches one emoji or lists all emojis.
      * @description Uses the item route when an ID is supplied and the collection route otherwise.

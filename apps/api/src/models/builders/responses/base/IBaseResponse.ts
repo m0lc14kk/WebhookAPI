@@ -8,12 +8,14 @@ type IBaseResponse<D> = {
      * @summary The HTTP status code of the response.
      */
     readonly status: number
+
     /**
      * @summary The message of the response.
      * @description A short message that summarizes the response.
      * @example "INVALID_USER_AGENT_HEADER"
      */
     readonly message: string
+
     /**
      * @summary The timestamp of the response.
      * @description The timestamp of the response in ISO 8601 format, including timezone.
@@ -27,6 +29,7 @@ type IBaseResponse<D> = {
            * @description The response is successful and contains the data.
            */
           readonly success: true
+
           /**
            * @summary The data of the response.
            * @description The data of the response.
@@ -40,6 +43,7 @@ type IBaseResponse<D> = {
            * @description The response is not successful and contains the error.
            */
           readonly success: false
+
           /**
            * @summary The error of the response.
            * @description The error of the response.

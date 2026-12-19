@@ -8,6 +8,7 @@ enum PermissionOverwriteType {
      * @description Applies to the specified role.
      */
     ROLE = 0,
+
     /**
      * @summary Member overwrite.
      * @description Applies to the specified user.

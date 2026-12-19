@@ -1,4 +1,5 @@
 import type { Snowflake } from "../../../data/snowflakes/types/Snowflake"
+
 /**
  * @summary Guild ban pagination.
  * @description Selects at most one cursor and an optional page size.

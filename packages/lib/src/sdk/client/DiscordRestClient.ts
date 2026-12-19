@@ -299,6 +299,7 @@ class DiscordRestClient {
             if (key === url || key.startsWith(`${url}?`)) this.resources.delete(key)
         }
     }
+
     /**
      * @summary Invalidates guild channel collections.
      * @description Handles channel mutations whose payload does not include a guild ID.
@@ -309,6 +310,7 @@ class DiscordRestClient {
             if (/\/guilds\/\d+\/channels(?:\?|$)/.test(key)) this.resources.delete(key)
         }
     }
+
     /**
      * @summary Invalidates cached channel items for one guild.
      * @description Includes unscoped channel snapshots because their guild membership cannot be determined locally.

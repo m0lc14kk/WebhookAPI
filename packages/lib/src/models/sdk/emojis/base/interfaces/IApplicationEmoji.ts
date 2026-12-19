@@ -11,6 +11,7 @@ interface IApplicationEmoji extends IEmoji {
      * @description Application emojis cannot represent Unicode emoji.
      */
     readonly id: Snowflake
+
     /**
      * @summary Custom name.
      * @description Required for application-owned resources, unlike deleted reaction data.

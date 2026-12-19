@@ -10,6 +10,7 @@ interface IUserAvatarDecorationData {
      * @description Hash used to build the avatar decoration CDN URL.
      */
     readonly asset: string
+
     /**
      * @summary Decoration SKU id.
      * @description Snowflake of the shop SKU this decoration belongs to.

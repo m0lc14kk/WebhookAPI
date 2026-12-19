@@ -8,6 +8,7 @@ enum SeparatorSpacingSize {
      * @description Compact vertical space between surrounding components.
      */
     SMALL = 1,
+
     /**
      * @summary Large padding.
      * @description Extra vertical space between surrounding components.

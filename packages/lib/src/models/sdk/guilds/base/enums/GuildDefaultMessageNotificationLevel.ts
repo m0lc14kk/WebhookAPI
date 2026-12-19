@@ -8,6 +8,7 @@ enum GuildDefaultMessageNotificationLevel {
      * @description Members receive notifications for every message by default.
      */
     ALL_MESSAGES = 0,
+
     /**
      * @summary Only mentions.
      * @description Members receive notifications only for messages that mention them by default.

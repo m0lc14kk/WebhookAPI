@@ -8,11 +8,13 @@ enum ForumLayout {
      * @description The channel has no default forum layout.
      */
     NOT_SET = 0,
+
     /**
      * @summary List.
      * @description Displays posts in a list.
      */
     LIST_VIEW = 1,
+
     /**
      * @summary Gallery.
      * @description Displays posts as tiles.

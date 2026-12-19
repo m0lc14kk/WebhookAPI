@@ -8,6 +8,7 @@ interface IGroupDMRecipientOptions {
      * @description Recipient's authorization token with the gdm.join scope.
      */
     readonly accessToken: string
+
     /**
      * @summary Recipient nickname.
      * @description Optional nickname to use in the group.

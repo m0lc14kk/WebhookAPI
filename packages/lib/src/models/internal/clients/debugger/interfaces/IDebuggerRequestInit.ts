@@ -8,11 +8,13 @@ interface IDebuggerRequestInit {
      * @description Verb such as GET, POST, PUT, DELETE, or PATCH.
      */
     readonly method?: string
+
     /**
      * @summary Request headers.
      * @description Plain header map sent with the outbound HTTP call.
      */
     readonly headers?: Readonly<Record<string, string>>
+
     /**
      * @summary Request body.
      * @description Serialized body string when the method carries a payload.

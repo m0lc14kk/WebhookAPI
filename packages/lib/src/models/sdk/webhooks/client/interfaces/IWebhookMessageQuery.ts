@@ -10,6 +10,7 @@ interface IWebhookMessageQuery {
      * @description Id of the thread the message is in, when the message lives in a thread.
      */
     readonly threadId?: Snowflake
+
     /**
      * @summary Whether to respect `components` on edit.
      * @description When `true`, non-application-owned webhooks may send non-interactive components. Defaults to `false` on Discord when omitted. Only used by edit webhook message.

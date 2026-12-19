@@ -10,6 +10,7 @@ interface IStickerFetchOptions extends IResourceFetchOptions {
      * @description Defaults to true; false bypasses cache reads and writes.
      */
     readonly cache?: boolean
+
     /**
      * @summary Force refresh.
      * @description Defaults to false; true skips cached reads while respecting cache writes.

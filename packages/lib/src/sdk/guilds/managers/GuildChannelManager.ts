@@ -11,6 +11,7 @@ import type { GuildChannelCreateOptions } from "../../../models/sdk/channels/cli
 import type { IGuildChannelPosition } from "../../../models/sdk/channels/client/interfaces/IGuildChannelPosition"
 import type { IGuildActiveThreads } from "../../../models/sdk/channels/client/interfaces/IGuildActiveThreads"
 import type { IGuildActiveThreadsResponse } from "../../../models/sdk/channels/client/interfaces/IGuildActiveThreadsResponse"
+
 /**
  * @summary GuildChannelManager.
  * @description Manages channels for one guild through a shared REST client.
@@ -32,11 +33,13 @@ class GuildChannelManager {
     ) {
         this.channels = new ChannelManager(client)
     }
+
     /**
      * @summary Channel hydrator.
      * @description Shares the client and channel item cache with the standalone SDK.
      */
     private readonly channels: ChannelManager
+
     /**
      * @summary Fetches a guild channel.
      * @description Uses the existing item cache and verifies guild ownership.
@@ -47,6 +50,7 @@ class GuildChannelManager {
         const channel = await this.channels.fetch(id, options)
         return this.belongsToGuild(channel) ? channel : null
     }
+
     /**
      * @summary Lists visible guild channels.
      * @description Hydrates known channel types and omits threads.
@@ -67,6 +71,7 @@ class GuildChannelManager {
             options,
         )
     }
+
     /**
      * @summary Creates a guild channel.
      * @description Sends channel-type-specific fields and hydrates the created snapshot.
@@ -109,6 +114,7 @@ class GuildChannelManager {
         const channel = this.channels.resolve({ ...response.data, guild_id: response.data.guild_id ?? this.guildId })
         return this.belongsToGuild(channel) ? channel : null
     }
+
     /**
      * @summary Updates channel positions.
      * @description Invalidates channel snapshots because sibling positions can also change.
@@ -134,6 +140,7 @@ class GuildChannelManager {
         this.client.invalidateGuildChannelItems(this.guildId)
         return true
     }
+
     /**
      * @summary Fetches active guild threads.
      * @description Returns ordered thread snapshots and current-user memberships.
@@ -152,6 +159,7 @@ class GuildChannelManager {
             members: response.data.members,
         }
     }
+
     /**
      * @summary Checks guild channel ownership.
      * @description Accepts only non-thread channels belonging to this manager.

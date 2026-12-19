@@ -8,11 +8,13 @@ enum WebhookType {
      * @description Incoming Webhooks can post messages to channels with a generated token.
      */
     INCOMING = 1,
+
     /**
      * @summary A channel follower webhook.
      * @description Channel Follower Webhooks are internal webhooks used with Channel Following to receive events from channels.
      */
     CHANNEL_FOLLOWER = 2,
+
     /**
      * @summary A application webhook.
      * @description Application webhooks are webhooks used with interactions.

@@ -12,6 +12,7 @@ type IRequestResponse<D = unknown, E = unknown> = {
      * @description HTTP status code of the response.
      */
     readonly statusCode: number
+
     /**
      * @summary The headers of the response.
      * @description HTTP headers of the response.
@@ -24,6 +25,7 @@ type IRequestResponse<D = unknown, E = unknown> = {
            * @description If it's true, the request was successful and the data is available.
            */
           readonly success: true
+
           /**
            * @summary The data of the response.
            * @description The data of the response.
@@ -36,6 +38,7 @@ type IRequestResponse<D = unknown, E = unknown> = {
            * @description If it's false, the request was not successful and the error is available.
            */
           readonly success: false
+
           /**
            * @summary The error of the response.
            * @description The error of the response.

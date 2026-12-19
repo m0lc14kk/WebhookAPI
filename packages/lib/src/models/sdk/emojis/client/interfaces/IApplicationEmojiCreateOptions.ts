@@ -8,6 +8,7 @@ interface IApplicationEmojiCreateOptions {
      * @description Nonempty emoji name; Discord enforces detailed naming restrictions.
      */
     readonly name: string
+
     /**
      * @summary Image data.
      * @description Base64 JPEG, PNG, GIF, WebP or AVIF URI containing at most 256 KiB.

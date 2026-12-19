@@ -11,6 +11,7 @@ interface IChannelInviteChannel extends Pick<IPartialChannel, "id" | "type" | "n
      * @description Guild identifier when included on the partial channel.
      */
     readonly guild_id?: Snowflake
+
     /**
      * @summary Parent channel.
      * @description Category or channel identifier when included.

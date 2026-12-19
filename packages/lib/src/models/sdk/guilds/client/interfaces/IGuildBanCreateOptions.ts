@@ -8,6 +8,7 @@ interface IGuildBanCreateOptions {
      * @description Value for deleteMessageSeconds in this contract.
      */
     readonly deleteMessageSeconds?: number
+
     /**
      * @summary Audit-log reason.
      * @description Value for reason in this contract.

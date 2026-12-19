@@ -10,11 +10,13 @@ interface IPartialEmoji {
      * @description Snowflake of a custom emoji, or `null` for a unicode emoji.
      */
     readonly id: Snowflake | null
+
     /**
      * @summary Emoji name.
      * @description Unicode character or custom emoji name.
      */
     readonly name?: string | null
+
     /**
      * @summary Animated emoji.
      * @description Whether this is an animated custom emoji.

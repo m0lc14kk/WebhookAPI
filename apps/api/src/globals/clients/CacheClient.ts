@@ -49,6 +49,7 @@ class CacheClient {
      * @param key - Cache key to read.
      */
     public static async getValue<T>(key: string): Promise<T | null>
+
     /**
      * @summary Reads a JSON value or returns the supplied fallback.
      * @param key - Cache key to read.

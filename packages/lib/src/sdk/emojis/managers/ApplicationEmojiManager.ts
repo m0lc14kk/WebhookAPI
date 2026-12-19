@@ -43,6 +43,7 @@ class ApplicationEmojiManager {
      * @returns Snapshots, including an empty array, or null on request failure.
      */
     public fetch(id?: undefined, options?: IResourceFetchOptions): Promise<readonly ApplicationEmoji[] | null>
+
     /**
      * @summary Gets one application emoji.
      * @description Calls the application item route, sharing cached snapshots with instance fetch operations.
@@ -51,6 +52,7 @@ class ApplicationEmojiManager {
      * @returns Snapshot, or null on request failure.
      */
     public fetch(id: Snowflake, options?: IResourceFetchOptions): Promise<ApplicationEmoji | null>
+
     /**
      * @summary Fetches one emoji or lists all emojis.
      * @description Uses the item route when an ID is supplied and the collection route otherwise.

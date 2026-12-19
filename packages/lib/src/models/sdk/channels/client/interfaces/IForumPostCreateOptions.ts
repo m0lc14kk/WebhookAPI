@@ -13,11 +13,13 @@ interface IForumPostCreateOptions extends IThreadFromMessageOptions {
      * @description Discord requires message content, embeds, stickers, components or files.
      */
     readonly message: IForumPostMessage
+
     /**
      * @summary Applied tags.
      * @description IDs of tags from the parent forum or media channel.
      */
     readonly appliedTags?: readonly Snowflake[]
+
     /**
      * @summary Starter message files.
      * @description Binary files sent using the client's multipart adapter.

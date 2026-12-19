@@ -8,6 +8,7 @@ enum GuildMFALevel {
      * @description Moderation actions do not require MFA or 2FA.
      */
     NONE = 0,
+
     /**
      * @summary Elevated MFA requirement.
      * @description Moderation actions require 2FA.

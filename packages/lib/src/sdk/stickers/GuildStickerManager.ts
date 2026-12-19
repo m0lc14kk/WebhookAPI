@@ -43,6 +43,7 @@ class GuildStickerManager {
      * @returns Hydrated stickers or null on request failure.
      */
     public fetch(id?: undefined, options?: IStickerFetchOptions): Promise<readonly Sticker[] | null>
+
     /**
      * @summary Gets a guild sticker.
      * @description Calls GET /guilds/{guild.id}/stickers/{sticker.id} rather than the global sticker endpoint.

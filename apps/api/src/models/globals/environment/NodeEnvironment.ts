@@ -8,11 +8,13 @@ const enum NodeEnvironment {
      * @description Environment for development purposes.
      */
     DEVELOPMENT = "development",
+
     /**
      * @summary Production environment.
      * @description Environment for production purposes.
      */
     PRODUCTION = "production",
+
     /**
      * @summary Test environment.
      * @description Environment for testing purposes.

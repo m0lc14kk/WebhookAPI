@@ -8,11 +8,13 @@ interface IGroupDMChannelEditOptions {
      * @description New display name of the group DM.
      */
     readonly name?: string
+
     /**
      * @summary Channel icon.
      * @description Image data URI or null to clear the icon.
      */
     readonly icon?: string | null
+
     /**
      * @summary Audit log reason.
      * @description Sent in the request header when supplied.

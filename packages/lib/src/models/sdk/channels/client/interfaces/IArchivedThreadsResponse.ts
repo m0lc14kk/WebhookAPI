@@ -12,11 +12,13 @@ interface IArchivedThreadsResponse {
      * @description Ordered by timestamp or ID, depending on the collection route.
      */
     readonly threads: readonly IChannel<ThreadChannelType>[]
+
     /**
      * @summary Thread memberships.
      * @description Includes the authenticated user's membership in returned threads when applicable.
      */
     readonly members: readonly IThreadMember[]
+
     /**
      * @summary Pagination flag.
      * @description Indicates that Discord may have additional archived threads.

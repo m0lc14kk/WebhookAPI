@@ -10,11 +10,13 @@ interface IPendingDebuggerRequest {
      * @description Invoked when the bridge reports progress or a terminal status.
      */
     readonly callback: (response: IDebuggerServerResponse, done?: boolean) => void
+
     /**
      * @summary Expected response chunk count.
      * @description Set when the backend reports that streaming has started.
      */
     totalChunks?: number
+
     /**
      * @summary Received response chunk count.
      * @description Incremented as `add` actions append payload fragments.

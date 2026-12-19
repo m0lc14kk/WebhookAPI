@@ -10,11 +10,13 @@ interface IStickerFile {
      * @description Original binary contents, at most 512 KiB.
      */
     readonly data: Uint8Array
+
     /**
      * @summary File name.
      * @description Multipart filename, for example wave.png or animation.json.
      */
     readonly filename: string
+
     /**
      * @summary Media type.
      * @description Explicit encoding; dimensions, duration and actual file validity are checked by Discord.

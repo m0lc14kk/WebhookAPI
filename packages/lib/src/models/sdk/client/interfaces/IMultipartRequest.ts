@@ -11,21 +11,25 @@ interface IMultipartRequest {
      * @description Absolute Discord URL with the configured API version.
      */
     readonly url: string
+
     /**
      * @summary Request method.
      * @description Multipart creation uses POST.
      */
     readonly method: "POST"
+
     /**
      * @summary Request headers.
      * @description Authentication and optional audit reason.
      */
     readonly headers: readonly HttpHeader[]
+
     /**
      * @summary Text fields.
      * @description Unencoded form parts, including payload_json when used by the endpoint.
      */
     readonly fields: Readonly<Record<string, string>>
+
     /**
      * @summary File parts.
      * @description Named binary parts with filenames and media types.

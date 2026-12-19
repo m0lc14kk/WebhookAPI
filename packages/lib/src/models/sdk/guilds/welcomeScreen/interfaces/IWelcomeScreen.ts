@@ -10,6 +10,7 @@ interface IWelcomeScreen {
      * @description Server description shown on the welcome screen, or `null` when unset.
      */
     readonly description: string | null
+
     /**
      * @summary Featured channels.
      * @description Up to five channels listed on the welcome screen.

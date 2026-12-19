@@ -8,11 +8,13 @@ interface IUploadFile {
      * @description Filename sent in the part disposition.
      */
     readonly filename: string
+
     /**
      * @summary MIME type.
      * @description Media type sent with the part.
      */
     readonly contentType: string
+
     /**
      * @summary File data.
      * @description Raw bytes of the file.

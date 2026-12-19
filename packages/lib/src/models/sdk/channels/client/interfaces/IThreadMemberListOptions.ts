@@ -11,6 +11,7 @@ interface IThreadMemberListOptions extends IThreadMemberFetchOptions {
      * @description Returns membership for users after this ID.
      */
     readonly after?: Snowflake
+
     /**
      * @summary Page size.
      * @description Requests between one and 100 members for a paginated call.

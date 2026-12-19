@@ -7,6 +7,7 @@ import type { IGuildMemberListOptions } from "../../../models/sdk/guilds/client/
 import type { IGuildMemberSearchOptions } from "../../../models/sdk/guilds/client/interfaces/IGuildMemberSearchOptions"
 import type { IGuildMemberEditOptions } from "../../../models/sdk/guilds/client/interfaces/IGuildMemberEditOptions"
 import type { ICurrentGuildMemberEditOptions } from "../../../models/sdk/guilds/client/interfaces/ICurrentGuildMemberEditOptions"
+
 /**
  * @summary GuildMemberManager.
  * @description Manages members for one guild through a shared REST client.
@@ -26,6 +27,7 @@ class GuildMemberManager {
         public readonly client: DiscordRestClient,
         public readonly guildId: Snowflake,
     ) {}
+
     /**
      * @summary Fetches one member.
      * @description Caches a guild member by user ID.
@@ -43,6 +45,7 @@ class GuildMemberManager {
             options,
         )
     }
+
     /**
      * @summary Lists one member page.
      * @description Requires the privileged guild members intent.
@@ -55,6 +58,7 @@ class GuildMemberManager {
         )
         return response.success ? (response.data ?? null) : null
     }
+
     /**
      * @summary Searches members.
      * @description Matches username or nickname prefixes.
@@ -70,6 +74,7 @@ class GuildMemberManager {
         )
         return response.success ? (response.data ?? null) : null
     }
+
     /**
      * @summary Fetches computed permissions.
      * @description Returns the guild-level bitfield as a decimal string.
@@ -81,6 +86,7 @@ class GuildMemberManager {
         )
         return response.success ? (response.data?.permissions ?? null) : null
     }
+
     /**
      * @summary Edits a member.
      * @description Updates the supplied attributes under their Discord permissions.
@@ -107,6 +113,7 @@ class GuildMemberManager {
         )
         return response.data ?? null
     }
+
     /**
      * @summary Edits the current member.
      * @description Updates the authenticated bot nickname.
@@ -127,6 +134,7 @@ class GuildMemberManager {
         else this.client.invalidateCache(Routes.getGuildResource(this.guildId, "members/"))
         return response.data ?? null
     }
+
     /**
      * @summary addRole for a member.
      * @description Returns whether Discord accepted the role assignment change.
@@ -149,6 +157,7 @@ class GuildMemberManager {
         )
         return true
     }
+
     /**
      * @summary removeRole for a member.
      * @description Returns whether Discord accepted the role assignment change.
@@ -170,6 +179,7 @@ class GuildMemberManager {
         )
         return true
     }
+
     /**
      * @summary Kicks a member.
      * @description Invalidates cached member data and guild counts following removal.

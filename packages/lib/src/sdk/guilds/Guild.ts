@@ -11,6 +11,7 @@ import type { IGuildFetchOptions } from "../../models/sdk/guilds/client/interfac
 import type { IGuildEditOptions } from "../../models/sdk/guilds/client/interfaces/IGuildEditOptions"
 import type { IGuildResponse } from "../../models/sdk/guilds/wire/interfaces/IGuildResponse"
 import { Routes } from "../globals/Routes"
+
 /**
  * @summary Guild.
  * @description Read-only guild snapshot with item operations.
@@ -80,6 +81,7 @@ class Guild {
 
         this.members = new GuildMemberManager(this.manager.client, this.id)
     }
+
     /**
      * @summary id.
      * @description Returns the field from the loaded snapshot.
@@ -87,6 +89,7 @@ class Guild {
     public get id(): GuildSnapshot["id"] {
         return this.data.id
     }
+
     /**
      * @summary name.
      * @description Returns the field from the loaded snapshot.
@@ -94,6 +97,7 @@ class Guild {
     public get name(): GuildSnapshot["name"] {
         return this.data.name
     }
+
     /**
      * @summary ownerId.
      * @description Returns the field from the loaded snapshot.
@@ -101,6 +105,7 @@ class Guild {
     public get ownerId(): GuildSnapshot["ownerId"] {
         return this.data.ownerId
     }
+
     /**
      * @summary features.
      * @description Returns the field from the loaded snapshot.
@@ -108,6 +113,7 @@ class Guild {
     public get features(): GuildSnapshot["features"] {
         return this.data.features
     }
+
     /**
      * @summary approximateMemberCount.
      * @description Returns the field from the loaded snapshot.
@@ -115,6 +121,7 @@ class Guild {
     public get approximateMemberCount(): GuildSnapshot["approximateMemberCount"] {
         return this.data.approximateMemberCount
     }
+
     /**
      * @summary approximatePresenceCount.
      * @description Returns the field from the loaded snapshot.
@@ -122,6 +129,7 @@ class Guild {
     public get approximatePresenceCount(): GuildSnapshot["approximatePresenceCount"] {
         return this.data.approximatePresenceCount
     }
+
     /**
      * @summary Refreshes the guild.
      * @description Bypasses the cache by default and preserves the count query.
@@ -130,6 +138,7 @@ class Guild {
     public refresh(options: IGuildFetchOptions = {}): Promise<Guild | null> {
         return this.manager.fetch(this.id, { withCounts: this.withCounts, force: true, ...options })
     }
+
     /**
      * @summary Updates guild settings.
      * @description Returns a new snapshot and invalidates cached guild variants.
@@ -167,6 +176,7 @@ class Guild {
         this.manager.client.invalidateResource(url)
         return this.manager.resolve(response.data, this.withCounts)
     }
+
     /**
      * @summary Fetches guild invites.
      * @description Returns guild-wide invites with metadata when Discord grants access.

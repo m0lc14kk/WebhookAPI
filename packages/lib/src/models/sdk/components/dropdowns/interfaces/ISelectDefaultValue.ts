@@ -11,6 +11,7 @@ interface ISelectDefaultValue {
      * @description ID of the user, role, or channel to show as selected by default.
      */
     readonly id: Snowflake
+
     /**
      * @summary Entity kind.
      * @description Whether `id` refers to a user, role, or channel.

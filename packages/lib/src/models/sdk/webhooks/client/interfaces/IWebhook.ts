@@ -14,26 +14,31 @@ type IWebhook<Detailed extends boolean = false> = {
      * @description Unique identifier for the webhook.
      */
     readonly id: Snowflake
+
     /**
      * @summary Type of the webhook.
      * @description Type of a webhook, that might be originated with additional fields.
      */
     readonly type: WebhookType
+
     /**
      * @summary Identifier of the guild.
      * @description Snowflake of the guild the webhook is associated with.
      */
     readonly guildId?: Snowflake
+
     /**
      * @summary Identifier of the channel.
      * @description Snowflake of the channel the webhook is associated with.
      */
     readonly channelId?: Snowflake
+
     /**
      * @summary Name of the webhook.
      * @description Raw name of the webhook.
      */
     readonly name?: string
+
     /**
      * @summary Avatar hash of the webhook.
      * @description CDN hash of the webhook's default avatar.
@@ -47,6 +52,7 @@ type IWebhook<Detailed extends boolean = false> = {
            * @description Type of the webhook.
            */
           readonly type: WebhookType.INCOMING
+
           /**
            * @summary Token of the webhook.
            * @description Token of the webhook, only available for Incoming Webhooks.
@@ -59,11 +65,13 @@ type IWebhook<Detailed extends boolean = false> = {
            * @description Type of the webhook.
            */
           readonly type: WebhookType.CHANNEL_FOLLOWER
+
           /**
            * @summary Source guild.
            * @description Source guild of the webhook.
            */
           readonly sourceGuild: IPartialGuild
+
           /**
            * @summary Source channel.
            * @description Source channel of the webhook.

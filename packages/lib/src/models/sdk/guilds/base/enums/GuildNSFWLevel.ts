@@ -8,16 +8,19 @@ enum GuildNSFWLevel {
      * @description The guild has no special age-restriction classification.
      */
     DEFAULT = 0,
+
     /**
      * @summary Explicit.
      * @description The guild is marked as explicit.
      */
     EXPLICIT = 1,
+
     /**
      * @summary Safe.
      * @description The guild is marked as safe.
      */
     SAFE = 2,
+
     /**
      * @summary Age restricted.
      * @description The guild is age-restricted.

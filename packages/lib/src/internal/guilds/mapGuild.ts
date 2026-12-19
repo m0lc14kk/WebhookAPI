@@ -1,5 +1,6 @@
 import type { GuildSnapshot } from "../../models/sdk/guilds/base/types/GuildSnapshot"
 import type { IGuildResponse } from "../../models/sdk/guilds/wire/interfaces/IGuildResponse"
+
 /**
  * @summary Maps a guild response.
  * @description Preserves optional fields and maps nested settings to their public model names.
