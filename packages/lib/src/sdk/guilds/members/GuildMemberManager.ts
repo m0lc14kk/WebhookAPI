@@ -1,4 +1,4 @@
-import { GuildMember } from "../GuildMember"
+import { GuildMember } from "./GuildMember"
 import type { DiscordRestClient } from "../../client/DiscordRestClient"
 import type { Snowflake } from "../../../models/sdk/data/snowflakes/types/Snowflake"
 import { Routes } from "../../globals/Routes"

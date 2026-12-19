@@ -1,8 +1,8 @@
-import type { Snowflake } from "../../models/sdk/data/snowflakes/types/Snowflake"
-import type { IResourceFetchOptions } from "../../models/sdk/client/interfaces/IResourceFetchOptions"
-import type { IRole } from "../../models/sdk/roles/base/interfaces/IRole"
-import type { IGuildRoleWriteOptions } from "../../models/sdk/roles/client/interfaces/IGuildRoleWriteOptions"
-import type { GuildRoleManager } from "./managers/GuildRoleManager"
+import type { Snowflake } from "../../../models/sdk/data/snowflakes/types/Snowflake"
+import type { IResourceFetchOptions } from "../../../models/sdk/client/interfaces/IResourceFetchOptions"
+import type { IRole } from "../../../models/sdk/roles/base/interfaces/IRole"
+import type { IGuildRoleWriteOptions } from "../../../models/sdk/roles/client/interfaces/IGuildRoleWriteOptions"
+import type { GuildRoleManager } from "./GuildRoleManager"
 
 /**
  * @summary A guild role snapshot.

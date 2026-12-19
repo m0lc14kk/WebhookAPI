@@ -3,7 +3,7 @@
  * @description Public SDK surface for guild snapshots and settings.
  */
 export { Guild } from "./Guild"
-export { GuildManager } from "./managers/GuildManager"
+export { GuildManager } from "./GuildManager"
 export { GuildDefaultMessageNotificationLevel } from "../../models/sdk/guilds/base/enums/GuildDefaultMessageNotificationLevel"
 export { GuildExplicitContentFilterLevel } from "../../models/sdk/guilds/base/enums/GuildExplicitContentFilterLevel"
 export { GuildFeature } from "../../models/sdk/guilds/base/enums/GuildFeature"
@@ -26,7 +26,7 @@ export type { IGuildFetchOptions } from "../../models/sdk/guilds/client/interfac
  * @summary Guild channels.
  * @description Public SDK surface for guild channels.
  */
-export { GuildChannelManager } from "./managers/GuildChannelManager"
+export { GuildChannelManager } from "./channels/GuildChannelManager"
 export type { GuildChannelSnapshot } from "../../models/sdk/channels/base/types/GuildChannelSnapshot"
 export type { GuildChannelCreateOptions } from "../../models/sdk/channels/client/types/GuildChannelCreateOptions"
 export type { IGuildActiveThreads } from "../../models/sdk/channels/client/interfaces/IGuildActiveThreads"
@@ -36,9 +36,9 @@ export type { IGuildChannelPosition } from "../../models/sdk/channels/client/int
  * @summary Guild members.
  * @description Public SDK surface for guild members.
  */
-export { GuildMember } from "./GuildMember"
-export { GuildMemberManager } from "./managers/GuildMemberManager"
-export { GuildMemberRoleManager } from "./managers/GuildMemberRoleManager"
+export { GuildMember } from "./members/GuildMember"
+export { GuildMemberManager } from "./members/GuildMemberManager"
+export { GuildMemberRoleManager } from "./members/GuildMemberRoleManager"
 export type { ICurrentGuildMemberEditOptions } from "../../models/sdk/guilds/client/interfaces/ICurrentGuildMemberEditOptions"
 export type { IGuildMemberEditOptions } from "../../models/sdk/guilds/client/interfaces/IGuildMemberEditOptions"
 export type { IGuildMemberListOptions } from "../../models/sdk/guilds/client/interfaces/IGuildMemberListOptions"
@@ -49,8 +49,8 @@ export type { IGuildMember } from "../../models/sdk/guilds/members/interfaces/IG
  * @summary Guild roles.
  * @description Public SDK surface for guild roles.
  */
-export { GuildRole } from "./GuildRole"
-export { GuildRoleManager } from "./managers/GuildRoleManager"
+export { GuildRole } from "./roles/GuildRole"
+export { GuildRoleManager } from "./roles/GuildRoleManager"
 export type { IRole } from "../../models/sdk/roles/base/interfaces/IRole"
 export type { IGuildRolePosition } from "../../models/sdk/roles/client/interfaces/IGuildRolePosition"
 export type { IGuildRoleWriteOptions } from "../../models/sdk/roles/client/interfaces/IGuildRoleWriteOptions"
@@ -59,7 +59,7 @@ export type { IGuildRoleWriteOptions } from "../../models/sdk/roles/client/inter
  * @summary Guild bans.
  * @description Public SDK surface for guild bans.
  */
-export { GuildBanManager } from "./managers/GuildBanManager"
+export { GuildBanManager } from "./bans/GuildBanManager"
 export type { IGuildBanCreateOptions } from "../../models/sdk/guilds/client/interfaces/IGuildBanCreateOptions"
 export type { IGuildBanListOptions } from "../../models/sdk/guilds/client/interfaces/IGuildBanListOptions"
 export type { IGuildBan } from "../../models/sdk/guilds/bans/interfaces/IGuildBan"

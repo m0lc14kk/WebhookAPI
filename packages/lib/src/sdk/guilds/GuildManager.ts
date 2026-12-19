@@ -1,12 +1,12 @@
-import type { DiscordRestClient } from "../../client/DiscordRestClient"
-import type { Snowflake } from "../../../models/sdk/data/snowflakes/types/Snowflake"
-import { Routes } from "../../globals/Routes"
-import { Guild } from "../Guild"
-import type { IGuildResponse } from "../../../models/sdk/guilds/wire/interfaces/IGuildResponse"
-import type { IGuildPreview } from "../../../models/sdk/guilds/base/interfaces/IGuildPreview"
-import type { IGuildFetchOptions } from "../../../models/sdk/guilds/client/interfaces/IGuildFetchOptions"
-import { mapGuild } from "../../../internal/guilds/mapGuild"
-import { SnowflakeManager } from "../../data/SnowflakeManager"
+import type { DiscordRestClient } from "../client/DiscordRestClient"
+import type { Snowflake } from "../../models/sdk/data/snowflakes/types/Snowflake"
+import { Routes } from "../globals/Routes"
+import { Guild } from "./Guild"
+import type { IGuildResponse } from "../../models/sdk/guilds/wire/interfaces/IGuildResponse"
+import type { IGuildPreview } from "../../models/sdk/guilds/base/interfaces/IGuildPreview"
+import type { IGuildFetchOptions } from "../../models/sdk/guilds/client/interfaces/IGuildFetchOptions"
+import { mapGuild } from "../../internal/guilds/mapGuild"
+import { SnowflakeManager } from "../data/SnowflakeManager"
 
 /**
  * @summary GuildManager.

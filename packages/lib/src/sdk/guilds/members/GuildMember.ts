@@ -1,9 +1,9 @@
-import type { Snowflake } from "../../models/sdk/data/snowflakes/types/Snowflake"
-import type { IResourceFetchOptions } from "../../models/sdk/client/interfaces/IResourceFetchOptions"
-import type { IGuildMember } from "../../models/sdk/guilds/members/interfaces/IGuildMember"
-import type { IGuildMemberEditOptions } from "../../models/sdk/guilds/client/interfaces/IGuildMemberEditOptions"
-import type { GuildMemberManager } from "./managers/GuildMemberManager"
-import { GuildMemberRoleManager } from "./managers/GuildMemberRoleManager"
+import type { Snowflake } from "../../../models/sdk/data/snowflakes/types/Snowflake"
+import type { IResourceFetchOptions } from "../../../models/sdk/client/interfaces/IResourceFetchOptions"
+import type { IGuildMember } from "../../../models/sdk/guilds/members/interfaces/IGuildMember"
+import type { IGuildMemberEditOptions } from "../../../models/sdk/guilds/client/interfaces/IGuildMemberEditOptions"
+import type { GuildMemberManager } from "./GuildMemberManager"
+import { GuildMemberRoleManager } from "./GuildMemberRoleManager"
 
 /**
  * @summary A guild member snapshot.

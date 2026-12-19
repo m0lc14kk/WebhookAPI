@@ -1,5 +1,5 @@
 import type { Snowflake } from "../../../models/sdk/data/snowflakes/types/Snowflake"
-import type { GuildMember } from "../GuildMember"
+import type { GuildMember } from "./GuildMember"
 import type { GuildMemberManager } from "./GuildMemberManager"
 
 /**
