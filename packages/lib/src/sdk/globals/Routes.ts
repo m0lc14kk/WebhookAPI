@@ -309,6 +309,37 @@ class Routes {
     }
 
     /**
+     * @summary Builds a guild item route.
+     * @description Includes the optional approximate count query.
+     * @param guildId - Guild snowflake
+     * @param withCounts - Whether to request approximate counts
+     */
+    public static getGuild(guildId: Snowflake, withCounts = false): string {
+        return Routes.resolveUrl(`/guilds/${Routes.channelSnowflake(guildId)}`, withCounts ? { with_counts: true } : {})
+    }
+    /**
+     * @summary Builds a guild subresource route.
+     * @description Encodes query values for SDK-defined relative paths.
+     * @param guildId - Owning guild snowflake
+     * @param path - SDK-defined subresource path
+     * @param query - Query parameters
+     */
+    public static getGuildResource(
+        guildId: Snowflake,
+        path: string,
+        query: Record<string, string | number | boolean> = {},
+    ): string {
+        return Routes.resolveUrl(`/guilds/${Routes.channelSnowflake(guildId)}/${path}`, query)
+    }
+    /**
+     * @summary Validates a guild resource identifier.
+     * @description Accepts only decimal snowflakes as path segments.
+     * @param id - Candidate snowflake
+     */
+    public static guildResourceId(id: Snowflake): Snowflake {
+        return Routes.channelSnowflake(id)
+    }
+    /**
      * @summary Validates a snowflake before using it as a route segment.
      * @description Discord channel routes require decimal identifiers.
      * @param id - Candidate identifier for the channel route.

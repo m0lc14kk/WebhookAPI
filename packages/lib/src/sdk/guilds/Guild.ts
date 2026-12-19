@@ -1,0 +1,116 @@
+import type { GuildManager } from "./managers/GuildManager"
+import type { GuildSnapshot } from "../../models/sdk/guilds/base/types/GuildSnapshot"
+import type { IGuildFetchOptions } from "../../models/sdk/guilds/client/interfaces/IGuildFetchOptions"
+import type { IGuildEditOptions } from "../../models/sdk/guilds/client/interfaces/IGuildEditOptions"
+import type { IGuildResponse } from "../../models/sdk/guilds/wire/interfaces/IGuildResponse"
+import { Routes } from "../globals/Routes"
+/**
+ * @summary Guild.
+ * @description Read-only guild snapshot with item operations.
+ * @example
+ * ```ts
+ * const refreshed = await guild.refresh()
+ * ```
+ */
+class Guild {
+    /**
+     * @summary Creates a guild snapshot.
+     * @description Associates immutable response data with its originating manager.
+     * @param manager - Manager that loaded the guild
+     * @param data - Mapped guild response
+     * @param withCounts - Whether this snapshot requested counts
+     */
+    public constructor(
+        private readonly manager: GuildManager,
+        public readonly data: GuildSnapshot,
+        private readonly withCounts = false,
+    ) {}
+    /**
+     * @summary id.
+     * @description Returns the field from the loaded snapshot.
+     */
+    public get id(): GuildSnapshot["id"] {
+        return this.data.id
+    }
+    /**
+     * @summary name.
+     * @description Returns the field from the loaded snapshot.
+     */
+    public get name(): GuildSnapshot["name"] {
+        return this.data.name
+    }
+    /**
+     * @summary ownerId.
+     * @description Returns the field from the loaded snapshot.
+     */
+    public get ownerId(): GuildSnapshot["ownerId"] {
+        return this.data.ownerId
+    }
+    /**
+     * @summary features.
+     * @description Returns the field from the loaded snapshot.
+     */
+    public get features(): GuildSnapshot["features"] {
+        return this.data.features
+    }
+    /**
+     * @summary approximateMemberCount.
+     * @description Returns the field from the loaded snapshot.
+     */
+    public get approximateMemberCount(): GuildSnapshot["approximateMemberCount"] {
+        return this.data.approximateMemberCount
+    }
+    /**
+     * @summary approximatePresenceCount.
+     * @description Returns the field from the loaded snapshot.
+     */
+    public get approximatePresenceCount(): GuildSnapshot["approximatePresenceCount"] {
+        return this.data.approximatePresenceCount
+    }
+    /**
+     * @summary Refreshes the guild.
+     * @description Bypasses the cache by default and preserves the count query.
+     * @param options - Cache and count overrides
+     */
+    public refresh(options: IGuildFetchOptions = {}): Promise<Guild | null> {
+        return this.manager.fetch(this.id, { withCounts: this.withCounts, force: true, ...options })
+    }
+    /**
+     * @summary Updates guild settings.
+     * @description Returns a new snapshot and invalidates cached guild variants.
+     * @param options - Updated guild settings and audit reason
+     */
+    public async edit(options: IGuildEditOptions): Promise<Guild | null> {
+        const url = Routes.getGuild(this.id)
+        const response = await this.manager.client.patch<IGuildResponse>(
+            url,
+            {
+                name: options.name,
+                description: options.description,
+                verification_level: options.verificationLevel,
+                default_message_notifications: options.defaultMessageNotifications,
+                explicit_content_filter: options.explicitContentFilter,
+                afk_channel_id: options.afkChannelId,
+                afk_timeout: options.afkTimeout,
+                icon: options.icon,
+                owner_id: options.ownerId,
+                splash: options.splash,
+                discovery_splash: options.discoverySplash,
+                banner: options.banner,
+                system_channel_id: options.systemChannelId,
+                system_channel_flags: options.systemChannelFlags,
+                rules_channel_id: options.rulesChannelId,
+                public_updates_channel_id: options.publicUpdatesChannelId,
+                preferred_locale: options.preferredLocale,
+                features: options.features,
+                premium_progress_bar_enabled: options.premiumProgressBarEnabled,
+                safety_alerts_channel_id: options.safetyAlertsChannelId,
+            },
+            options.reason,
+        )
+        if (!response.success) return null
+        this.manager.client.invalidateResource(url)
+        return this.manager.resolve(response.data, this.withCounts)
+    }
+}
+export { Guild }

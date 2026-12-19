@@ -288,6 +288,17 @@ class DiscordRestClient {
     }
 
     /**
+     * @summary Invalidates a resource and its query variants.
+     * @description Leaves sibling resources cached and blocks earlier pending writes.
+     * @param url - Canonical URL without query parameters
+     */
+    public invalidateResource(url: string): void {
+        this.generation++
+        for (const key of this.resources.keys()) {
+            if (key === url || key.startsWith(`${url}?`)) this.resources.delete(key)
+        }
+    }
+    /**
      * @summary Delegates a JSON request.
      * @description Local configuration errors throw; transport exceptions become failed response envelopes.
      * @param method - HTTP operation to invoke on the Bedrock transport.
