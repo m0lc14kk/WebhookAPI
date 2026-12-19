@@ -1,3 +1,4 @@
+import { GuildChannelManager } from "./managers/GuildChannelManager"
 import type { IGuildInvite } from "../../models/sdk/invites/base/interfaces/IGuildInvite"
 import { GuildStickerManager } from "../stickers/GuildStickerManager"
 import { GuildEmojiManager } from "../emojis/managers/GuildEmojiManager"
@@ -19,6 +20,12 @@ import { Routes } from "../globals/Routes"
  * ```
  */
 class Guild {
+    /**
+     * @summary channels.
+     * @description Scopes channels operations to this guild.
+     */
+    public readonly channels: GuildChannelManager
+
     /**
      * @summary stickers.
      * @description Uses the existing guild stickers API.
@@ -61,6 +68,8 @@ class Guild {
         public readonly data: GuildSnapshot,
         private readonly withCounts = false,
     ) {
+        this.channels = new GuildChannelManager(this.manager.client, this.id)
+
         this.stickers = new GuildStickerManager(this.manager.client, this.id)
 
         this.emojis = new GuildEmojiManager(this.manager.client, this.id)

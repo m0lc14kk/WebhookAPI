@@ -1,3 +1,4 @@
+import type { Snowflake } from "../../models/sdk/data/snowflakes/types/Snowflake"
 import type { ISticker } from "../../models/sdk/stickers/base/interfaces/ISticker"
 import type { IStickerFile } from "../../models/sdk/stickers/client/interfaces/IStickerFile"
 import type { StickerMultipartUploader } from "../../models/sdk/stickers/client/types/StickerMultipartUploader"
@@ -298,6 +299,30 @@ class DiscordRestClient {
             if (key === url || key.startsWith(`${url}?`)) this.resources.delete(key)
         }
     }
+    /**
+     * @summary Invalidates guild channel collections.
+     * @description Handles channel mutations whose payload does not include a guild ID.
+     */
+    public invalidateGuildChannelLists(): void {
+        this.generation++
+        for (const key of this.resources.keys()) {
+            if (/\/guilds\/\d+\/channels(?:\?|$)/.test(key)) this.resources.delete(key)
+        }
+    }
+    /**
+     * @summary Invalidates cached channel items for one guild.
+     * @description Includes unscoped channel snapshots because their guild membership cannot be determined locally.
+     * @param guildId - Guild whose channel items changed.
+     */
+    public invalidateGuildChannelItems(guildId: Snowflake): void {
+        this.generation++
+        for (const [key, resource] of this.resources) {
+            if (!/\/channels\/\d+(?:\?|$)/.test(key)) continue
+            const owner = (resource as { readonly guildId?: Snowflake }).guildId
+            if (owner === undefined || owner === guildId) this.resources.delete(key)
+        }
+    }
+
     /**
      * @summary Delegates a JSON request.
      * @description Local configuration errors throw; transport exceptions become failed response envelopes.

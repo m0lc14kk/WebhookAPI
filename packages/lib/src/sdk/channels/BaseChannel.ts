@@ -148,9 +148,14 @@ abstract class BaseChannel<T extends ChannelType = ChannelType> {
 
     /**
      * @summary Invalidates the channel snapshot.
-     * @description Category updates can also affect cached child channels.
+     * @description Category changes can affect cached children and guild channel listings.
      */
     protected invalidate(): void {
+        if (this.data.guild_id) {
+            this.manager.client.invalidateResource(Routes.getGuildResource(this.data.guild_id, "channels"))
+        } else {
+            this.manager.client.invalidateGuildChannelLists()
+        }
         this.manager.client.invalidateCache(
             this.type === ChannelType.GUILD_CATEGORY ? Routes.resolveUrl("/channels/") : this.url,
         )
