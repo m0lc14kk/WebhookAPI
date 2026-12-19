@@ -13,6 +13,7 @@ import { CategoryChannel } from "../guild/CategoryChannel"
 import { DirectoryChannel } from "../guild/DirectoryChannel"
 import { VoiceChannel } from "../voice/VoiceChannel"
 import { StageChannel } from "../voice/StageChannel"
+import { ForumChannel } from "../threadOnly/ForumChannel"
 import { ThreadChannel } from "../threads/ThreadChannel"
 
 /**
@@ -79,6 +80,8 @@ class ChannelManager {
                 return new VoiceChannel(this, { ...data, type })
             case ChannelType.GUILD_STAGE_VOICE:
                 return new StageChannel(this, { ...data, type })
+            case ChannelType.GUILD_FORUM:
+                return new ForumChannel(this, { ...data, type })
             case ChannelType.PUBLIC_THREAD:
             case ChannelType.PRIVATE_THREAD:
             case ChannelType.ANNOUNCEMENT_THREAD:
