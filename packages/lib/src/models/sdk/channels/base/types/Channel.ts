@@ -1,5 +1,6 @@
 import type { DMChannel } from "../../../../../sdk/channels/dm/DMChannel"
 import type { GroupDMChannel } from "../../../../../sdk/channels/dm/GroupDMChannel"
+import type { TextChannel } from "../../../../../sdk/channels/text/TextChannel"
 import type { CategoryChannel } from "../../../../../sdk/channels/guild/CategoryChannel"
 import type { DirectoryChannel } from "../../../../../sdk/channels/guild/DirectoryChannel"
 import type { ThreadChannel } from "../../../../../sdk/channels/threads/ThreadChannel"
@@ -8,6 +9,6 @@ import type { ThreadChannel } from "../../../../../sdk/channels/threads/ThreadCh
  * @summary Concrete channel snapshots.
  * @description The ChannelType discriminator narrows fetched snapshots to the supported channel class.
  */
-type Channel = DMChannel | GroupDMChannel | CategoryChannel | DirectoryChannel | ThreadChannel
+type Channel = DMChannel | GroupDMChannel | TextChannel | CategoryChannel | DirectoryChannel | ThreadChannel
 
 export type { Channel }
