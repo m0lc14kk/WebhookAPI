@@ -1,9 +1,11 @@
 import type { IChannel } from "../../../models/sdk/channels/base/interfaces/IChannel"
+import { ChannelType } from "../../../models/sdk/channels/base/enums/ChannelType"
 import type { DiscordRestClient } from "../../client/DiscordRestClient"
 import { Routes } from "../../globals/Routes"
 import type { IResourceFetchOptions } from "../../../models/sdk/client/interfaces/IResourceFetchOptions"
 import type { Channel } from "../../../models/sdk/channels/base/types/Channel"
 import type { Snowflake } from "../../../models/sdk/data/snowflakes/types/Snowflake"
+import { DMChannel } from "../dm/DMChannel"
 
 /**
  * @summary Loads Discord channel snapshots.
@@ -47,10 +49,17 @@ class ChannelManager {
     /**
      * @summary Hydrates a channel payload.
      * @description Dispatches by the Discord discriminator and returns null for unsupported channel types or malformed identifiers.
-     * @param _data - Discord channel wire payload.
+     * @param data - Discord channel wire payload.
      */
-    public resolve(_data: IChannel): Channel | null {
-        return null
+    public resolve(data: IChannel): Channel | null {
+        if (!data || typeof data.id !== "string" || !/^\d+$/.test(data.id)) return null
+        const { type } = data
+        switch (type) {
+            case ChannelType.DM:
+                return new DMChannel(this, { ...data, type })
+            default:
+                return null
+        }
     }
 }
 
