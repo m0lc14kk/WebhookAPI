@@ -1,3 +1,4 @@
+import { GuildBanManager } from "./managers/GuildBanManager"
 import { GuildRoleManager } from "./managers/GuildRoleManager"
 import { GuildMemberManager } from "./managers/GuildMemberManager"
 import type { GuildManager } from "./managers/GuildManager"
@@ -15,6 +16,12 @@ import { Routes } from "../globals/Routes"
  * ```
  */
 class Guild {
+    /**
+     * @summary bans.
+     * @description Scopes bans operations to this guild.
+     */
+    public readonly bans: GuildBanManager
+
     /**
      * @summary roles.
      * @description Scopes roles operations to this guild.
@@ -39,6 +46,8 @@ class Guild {
         public readonly data: GuildSnapshot,
         private readonly withCounts = false,
     ) {
+        this.bans = new GuildBanManager(this.manager.client, this.id)
+
         this.roles = new GuildRoleManager(this.manager.client, this.id)
 
         this.members = new GuildMemberManager(this.manager.client, this.id)
