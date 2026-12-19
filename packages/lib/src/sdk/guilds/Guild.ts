@@ -1,3 +1,4 @@
+import type { IGuildInvite } from "../../models/sdk/invites/base/interfaces/IGuildInvite"
 import { GuildStickerManager } from "../stickers/GuildStickerManager"
 import { GuildEmojiManager } from "../emojis/managers/GuildEmojiManager"
 import { GuildBanManager } from "./managers/GuildBanManager"
@@ -156,6 +157,16 @@ class Guild {
         if (!response.success) return null
         this.manager.client.invalidateResource(url)
         return this.manager.resolve(response.data, this.withCounts)
+    }
+    /**
+     * @summary Fetches guild invites.
+     * @description Returns guild-wide invites with metadata when Discord grants access.
+     */
+    public async fetchInvites(): Promise<readonly IGuildInvite[] | null> {
+        const response = await this.manager.client.get<readonly IGuildInvite[]>(
+            Routes.getGuildResource(this.id, "invites"),
+        )
+        return response.success ? (response.data ?? null) : null
     }
 }
 export { Guild }
